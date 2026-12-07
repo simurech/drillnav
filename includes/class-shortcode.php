@@ -73,31 +73,16 @@ class Shortcode {
 		);
 
 		// Localised strings for JS (translated, safe for JS).
-		$is_pro      = \DrillNav\Plugin::is_pro();
-		$tracking    = null;
-		if ( $is_pro && $this->settings->get( 'tracking_enabled' ) ) {
-			$tracking = array(
-				'drilldown' => array(
-					'enabled' => (bool) $this->settings->get( 'tracking_event_drilldown' ),
-					'name'    => (string) $this->settings->get( 'tracking_event_drilldown_name' ),
-				),
-				'back'      => array(
-					'enabled' => (bool) $this->settings->get( 'tracking_event_back' ),
-					'name'    => (string) $this->settings->get( 'tracking_event_back_name' ),
-				),
-				'accordion' => array(
-					'enabled' => (bool) $this->settings->get( 'tracking_event_accordion' ),
-					'name'    => (string) $this->settings->get( 'tracking_event_accordion_name' ),
-				),
-			);
-		}
-
-		// Icons for JS-rendered navigation levels (Pro selectors, free defaults).
 		$expand_icon = '›';
 		$back_icon   = '←';
-		if ( $is_pro ) {
-			$expand_icon = (string) ( $this->settings->get( 'expand_icon' ) ?: '›' );
-			$back_icon   = (string) ( $this->settings->get( 'back_icon' ) ?: '←' );
+		$tracking    = null;
+		if ( drillnav_fs()->is__premium_only() ) {
+			$this->register_pro_assets__premium_only();
+			if ( \DrillNav\Plugin::is_pro() ) {
+				$expand_icon = (string) ( $this->settings->get( 'expand_icon' ) ?: '›' );
+				$back_icon   = (string) ( $this->settings->get( 'back_icon' ) ?: '←' );
+				$tracking    = $this->tracking_config__premium_only();
+			}
 		}
 
 		// Note: no REST nonce here on purpose. The drillnav endpoints are
@@ -117,6 +102,53 @@ class Shortcode {
 				'backIcon'     => $back_icon,
 				'tracking'     => $tracking,
 			)
+		);
+	}
+
+	/** Registers the Pro frontend script and styles. */
+	private function register_pro_assets__premium_only(): void {
+		if ( $this->settings->get( 'load_css' ) ) {
+			wp_register_style(
+				'drillnav-frontend-pro',
+				DRILLNAV_PLUGIN_URL . 'assets/css/frontend-pro.css',
+				array( 'drillnav-frontend' ),
+				DRILLNAV_VERSION
+			);
+		}
+		wp_register_script(
+			'drillnav-frontend-pro',
+			DRILLNAV_PLUGIN_URL . 'assets/js/frontend-pro.js',
+			array(),
+			DRILLNAV_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
+	/**
+	 * Analytics event configuration passed to the frontend.
+	 *
+	 * @return array<string,array<string,mixed>>|null
+	 */
+	private function tracking_config__premium_only(): ?array {
+		if ( ! $this->settings->get( 'tracking_enabled' ) ) {
+			return null;
+		}
+		return array(
+			'drilldown' => array(
+				'enabled' => (bool) $this->settings->get( 'tracking_event_drilldown' ),
+				'name'    => (string) $this->settings->get( 'tracking_event_drilldown_name' ),
+			),
+			'back'      => array(
+				'enabled' => (bool) $this->settings->get( 'tracking_event_back' ),
+				'name'    => (string) $this->settings->get( 'tracking_event_back_name' ),
+			),
+			'accordion' => array(
+				'enabled' => (bool) $this->settings->get( 'tracking_event_accordion' ),
+				'name'    => (string) $this->settings->get( 'tracking_event_accordion_name' ),
+			),
 		);
 	}
 
@@ -261,9 +293,6 @@ class Shortcode {
 		if ( $this->settings->get( 'load_a11y_css' ) ) {
 			wp_enqueue_style( 'drillnav-a11y' );
 		}
-		if ( \DrillNav\Plugin::is_pro() ) {
-			wp_enqueue_style( 'dashicons' ); // Per-item icon support (Pro).
-		}
-		wp_enqueue_script( 'drillnav-frontend' );
+		\DrillNav\Plugin::enqueue_frontend_script();
 	}
 }

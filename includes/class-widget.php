@@ -187,9 +187,6 @@ class Widget extends \WP_Widget {
 		if ( $this->settings->get( 'load_a11y_css' ) ) {
 			wp_enqueue_style( 'drillnav-a11y' );
 		}
-		if ( \DrillNav\Plugin::is_pro() ) {
-			wp_enqueue_style( 'dashicons' ); // Per-item icon support (Pro).
-		}
-		wp_enqueue_script( 'drillnav-frontend' );
+		\DrillNav\Plugin::enqueue_frontend_script();
 	}
 }

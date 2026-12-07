@@ -3,7 +3,7 @@
  * Plugin Name:       DrillNav – Smart Contextual Navigation for Deeply Nested Sites
  * Plugin URI:        https://pulacha-labs.ch/plugins/drillnav/
  * Description:       Contextual drill-down navigation that adapts to the current page. Perfect for deeply nested WordPress site hierarchies. WooCommerce category navigation available in DrillNav Pro.
- * Version:           1.8.3
+ * Version:           1.9.0
  * Requires at least: 6.3
  * Requires PHP:      8.3
  * Author:            Pulacha Labs
@@ -14,7 +14,7 @@
  * Domain Path:       /languages
  *
  * @package           DrillNav
- * @fs_premium_only   /includes/integrations/class-woocommerce.php, /includes/admin/class-itemmeta.php, /includes/integrations/class-taxonomy.php, /includes/integrations/class-menu.php
+ * @fs_premium_only   /includes/integrations/class-woocommerce.php, /includes/admin/class-itemmeta.php, /includes/integrations/class-taxonomy.php, /includes/integrations/class-menu.php, /includes/views/navigation-pro-setup.php, /includes/views/navigation-accordion.php, /includes/views/navigation-search.php, /includes/admin/partials/settings-preview-pro.php, /includes/admin/partials/settings-preview-search.php, /assets/js/frontend-pro.js, /assets/js/block-editor-pro.js, /assets/js/admin-pro.js, /assets/css/frontend-pro.css
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -31,7 +31,7 @@ if ( function_exists( 'drillnav_fs' ) ) {
 } else {
 
 	// Plugin constants.
-	define( 'DRILLNAV_VERSION', '1.8.3' );
+	define( 'DRILLNAV_VERSION', '1.9.0' );
 	define( 'DRILLNAV_PLUGIN_FILE', __FILE__ );
 	define( 'DRILLNAV_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 	define( 'DRILLNAV_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

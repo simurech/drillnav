@@ -13,8 +13,33 @@
 ( function () {
 	'use strict';
 
-	// Set once the first instance takes over AJAX content loading (Pro).
-	let ajaxContentBound = false;
+	/*
+	 * Extension points. Additional scripts loaded before this file can push
+	 * an object with optional handlers (setup, ready, children, levelChanged,
+	 * event, itemExtras) onto window.drillnavExtensions; helpers are exposed
+	 * as window.DrillNav.helpers.
+	 */
+	const extensions = Array.isArray( window.drillnavExtensions ) ? window.drillnavExtensions : [];
+
+	/**
+	 * Calls a handler on every registered extension and returns the first
+	 * result that is not undefined.
+	 *
+	 * @param {string} name
+	 * @param {...*}   args
+	 * @returns {*}
+	 */
+	function runExtensions( name, ...args ) {
+		for ( const ext of extensions ) {
+			if ( typeof ext[ name ] === 'function' ) {
+				const result = ext[ name ]( ...args );
+				if ( result !== undefined ) {
+					return result;
+				}
+			}
+		}
+		return undefined;
+	}
 
 	/* -------------------------------------------------------------------------
 	 * REST helper
@@ -61,7 +86,7 @@
 	}
 
 	/* -------------------------------------------------------------------------
-	 * Shared item helpers (icons, badges, configured arrow symbols)
+	 * Shared item helpers
 	 * ---------------------------------------------------------------------- */
 
 	// Titles from WordPress contain HTML entities (e.g. &#8211; from
@@ -102,8 +127,8 @@
 	}
 
 	/**
-	 * Prepends the item icon to the link and appends the badge to the row,
-	 * mirroring the server-side template markup.
+	 * Appends the item count to the link and lets extensions add further
+	 * markup, mirroring the server-side template.
 	 *
 	 * @param {HTMLElement} row  The .drillnav__row element.
 	 * @param {HTMLElement} a    The .drillnav__link element (already in row).
@@ -117,28 +142,7 @@
 			a.appendChild( count );
 		}
 
-		if ( item.icon ) {
-			const iconStr = String( item.icon );
-			const icon    = document.createElement( 'span' );
-			icon.setAttribute( 'aria-hidden', 'true' );
-			if ( /^dashicons-[a-z0-9-]+$/.test( iconStr ) ) {
-				icon.className = 'dashicons ' + iconStr + ' drillnav__icon';
-			} else {
-				icon.className   = 'drillnav__icon';
-				icon.textContent = iconStr;
-			}
-			a.insertBefore( icon, a.firstChild );
-		}
-
-		if ( item.badge ) {
-			const colors = [ 'red', 'green', 'blue', 'orange', 'gray' ];
-			const color  = colors.indexOf( item.badge_color ) !== -1 ? item.badge_color : 'red';
-			const badge  = document.createElement( 'span' );
-			badge.className = 'drillnav__badge drillnav__badge--' + color;
-			badge.setAttribute( 'aria-hidden', 'true' );
-			badge.textContent = decodeEntities( item.badge );
-			row.appendChild( badge );
-		}
+		runExtensions( 'itemExtras', row, a, item );
 	}
 
 	/* -------------------------------------------------------------------------
@@ -220,10 +224,6 @@
 			this.multipleBackButtons = !! ( this.data && this.data.settings && this.data.settings.multiple_back_buttons );
 			this.layout              = root.dataset.drillnavLayout || 'list';
 			this.preloadCache        = new Map();
-			this.accordionLazy       = !! ( this.data && this.data.settings && this.data.settings.accordion_lazy );
-			this.ajaxContent         = !! root.dataset.drillnavAjaxContent;
-			this.contentSelector     = root.dataset.drillnavContentSelector || 'main';
-			this.menuChildren        = ( this.data && this.data.menuChildren ) || null;
 			this.excludeIds          = ( this.data && this.data.settings && this.data.settings.exclude_ids ) || [];
 
 			this.panel = document.getElementById( this.instanceId + '-panel' );
@@ -236,10 +236,8 @@
 				return;
 			}
 
-			// Accordion layout: different interaction model – no drill-down stack.
-			if ( this.layout === 'accordion' ) {
-				this._bindAccordionEvents();
-				this._autoExpandAccordion();
+			// An extension may take over the instance (e.g. other layouts).
+			if ( runExtensions( 'setup', this ) === false ) {
 				return;
 			}
 
@@ -256,17 +254,11 @@
 			// Drawer support (mobile hamburger toggle).
 			this.drawerWrap = root.closest( '[data-drillnav-drawer-wrap]' );
 
-			this.searchInput  = root.querySelector( '.drillnav__search-input' );
-			this.searchClear  = root.querySelector( '.drillnav__search-clear' );
-			this._searchQuery = '';
-
 			this._bindEvents();
 			if ( this.drawerWrap ) {
 				this._bindDrawerEvents();
 			}
-			if ( this.ajaxContent ) {
-				this._bindAjaxContent();
-			}
+			runExtensions( 'ready', this );
 		}
 
 		_bindEvents() {
@@ -304,18 +296,12 @@
 
 			// Hover preloading: kick off a children fetch when user hovers an expand button.
 			this.root.addEventListener( 'mouseover', ( e ) => {
-				if ( this.layout === 'accordion' && ! this.accordionLazy ) {
-					return;
-				}
 				const btn = e.target.closest( '[data-drillnav-item-id]' );
 				if ( ! btn || ! this.root.contains( btn ) ) {
 					return;
 				}
-				if ( this.layout === 'accordion' && ! btn.dataset.drillnavLazy ) {
-					return;
-				}
-				if ( btn.dataset.drillnavItemType === 'nav_menu_item' ) {
-					return; // Menu sub-items are already part of the page data.
+				if ( runExtensions( 'children', this, parseInt( btn.dataset.drillnavItemId, 10 ), btn.dataset.drillnavItemType || 'page' ) !== undefined ) {
+					return; // Children are already part of the page data.
 				}
 				const key = btn.dataset.drillnavItemId + ':' + ( btn.dataset.drillnavItemType || 'page' );
 				if ( ! this.preloadCache.has( key ) ) {
@@ -329,22 +315,6 @@
 					);
 				}
 			} );
-
-			// Search/filter input.
-			if ( this.searchInput ) {
-				let searchDebounce;
-				this.searchInput.addEventListener( 'input', () => {
-					clearTimeout( searchDebounce );
-					searchDebounce = setTimeout( () => this._filterItems( this.searchInput.value.trim() ), 200 );
-				} );
-				if ( this.searchClear ) {
-					this.searchClear.addEventListener( 'click', () => {
-						this.searchInput.value = '';
-						this._filterItems( '' );
-						this.searchInput.focus();
-					} );
-				}
-			}
 		}
 
 		/** @param {HTMLButtonElement} btn */
@@ -365,11 +335,8 @@
 				}
 			};
 
-			let children;
-			if ( postType === 'nav_menu_item' ) {
-				// Menu source: sub-items are shipped with the page data.
-				children = ( this.menuChildren && this.menuChildren[ postId ] ) || [];
-			} else {
+			let children = runExtensions( 'children', this, postId, postType );
+			if ( children === undefined ) {
 				this.loading = true;
 				btn.disabled = true;
 
@@ -416,10 +383,7 @@
 			this.list.innerHTML = '';
 			this.list.appendChild( frag );
 
-			if ( this.searchInput ) {
-				this.searchInput.value = '';
-				this._filterItems( '' );
-			}
+			runExtensions( 'levelChanged', this );
 
 			// Update back button(s).
 			if ( this.multipleBackButtons ) {
@@ -469,10 +433,7 @@
 
 			this.list.innerHTML = state.listHTML;
 
-			if ( this.searchInput ) {
-				this.searchInput.value = '';
-				this._filterItems( '' );
-			}
+			runExtensions( 'levelChanged', this );
 
 			if ( this.multipleBackButtons ) {
 				this._renderMultipleBackButtons();
@@ -545,129 +506,13 @@
 		}
 
 		/**
-		 * Pushes a navigation event to window.dataLayer when tracking is configured.
+		 * Reports a navigation event to extensions (e.g. analytics).
 		 *
-		 * @param {'drilldown'|'back'|'accordion'} type
-		 * @param {Object} data  Extra key/value pairs merged into the dataLayer object.
+		 * @param {string} type
+		 * @param {Object} data
 		 */
 		_pushEvent( type, data ) {
-			const cfg = window.drillnavL10n && window.drillnavL10n.tracking;
-			if ( ! cfg ) {
-				return;
-			}
-			const ev = cfg[ type ];
-			if ( ! ev || ! ev.enabled ) {
-				return;
-			}
-			window.dataLayer = window.dataLayer || [];
-			window.dataLayer.push( Object.assign( { event: ev.name }, data ) );
-		}
-
-		/* -----------------------------------------------------------------------
-		 * AJAX content loading (Pro)
-		 * -------------------------------------------------------------------- */
-
-		_bindAjaxContent() {
-			// Only one instance may manage the page content and history state;
-			// additional instances would double-handle clicks and popstate.
-			if ( ajaxContentBound ) {
-				return;
-			}
-			ajaxContentBound = true;
-
-			// Snapshot the original content + title for History API restoration.
-			const target = document.querySelector( this.contentSelector );
-			this._ajaxOriginalContent = target ? target.innerHTML : null;
-			this._ajaxOriginalTitle   = document.title;
-
-			// Mark the initial history entry so popstate can restore it.
-			if ( ! window.history.state || ! window.history.state.drillnavManaged ) {
-				window.history.replaceState(
-					{ drillnavManaged: true, drillnavOriginal: true },
-					document.title,
-					window.location.href
-				);
-			}
-
-			// Intercept clicks on nav item links.
-			this.root.addEventListener( 'click', ( e ) => {
-				const link = e.target.closest( '.drillnav__link' );
-				if ( ! link || ! this.root.contains( link ) ) { return; }
-				try {
-					if ( new URL( link.href ).origin !== window.location.origin ) { return; }
-				} catch ( _err ) { return; }
-				e.preventDefault();
-				this._ajaxLoadContent( link.href );
-			} );
-
-			// Handle browser back/forward.
-			window.addEventListener( 'popstate', ( evt ) => {
-				if ( ! evt.state || ! evt.state.drillnavManaged ) { return; }
-				if ( evt.state.drillnavOriginal ) {
-					const t = document.querySelector( this.contentSelector );
-					if ( t && this._ajaxOriginalContent !== null ) {
-						t.innerHTML = this._ajaxOriginalContent;
-					}
-					document.title = this._ajaxOriginalTitle;
-				} else if ( evt.state.drillnavUrl ) {
-					this._ajaxLoadContent( evt.state.drillnavUrl, false );
-				}
-			} );
-		}
-
-		/** @param {string} url */
-		async _ajaxLoadContent( url, shouldPushState = true ) {
-			if ( ! window.drillnavL10n || ! window.drillnavL10n.restUrl ) { window.location.href = url; return; }
-
-			const target = document.querySelector( this.contentSelector );
-			if ( ! target ) { window.location.href = url; return; }
-
-			try {
-				target.setAttribute( 'aria-busy', 'true' );
-				const res = await fetch(
-					restUrl( 'content', { url: url } ),
-					{ credentials: 'same-origin' }
-				);
-				if ( ! res.ok ) { throw new Error( 'HTTP ' + res.status ); }
-				const data = await res.json();
-				if ( ! data || ! data.content ) { window.location.href = url; return; }
-
-				target.innerHTML   = data.content;
-				document.title     = data.title ? decodeEntities( data.title ) : document.title;
-
-				if ( shouldPushState ) {
-					window.history.pushState(
-						{ drillnavManaged: true, drillnavUrl: url },
-						data.title || document.title,
-						data.permalink || url
-					);
-				}
-
-				window.scrollTo( { top: 0, behavior: 'smooth' } );
-				target.focus?.( { preventScroll: true } );
-			} catch ( _err ) {
-				window.location.href = url;
-			} finally {
-				target.removeAttribute( 'aria-busy' );
-			}
-		}
-
-		/** @param {string} query */
-		_filterItems( query ) {
-			this._searchQuery = query;
-			const lower = query.toLowerCase();
-			const panel = this.root.querySelector( '.drillnav__panel' );
-			if ( ! panel ) {
-				return;
-			}
-			panel.querySelectorAll( '.drillnav__item' ).forEach( ( item ) => {
-				const link  = item.querySelector( '.drillnav__link' );
-				const label = link ? link.textContent.toLowerCase() : '';
-				item.classList.toggle( 'is-hidden', query !== '' && ! label.includes( lower ) );
-			} );
-			if ( this.searchClear ) {
-				this.searchClear.hidden = query === '';
-			}
+			runExtensions( 'event', this, type, data );
 		}
 
 		/**
@@ -681,180 +526,6 @@
 			const cls = 'drillnav--anim-' + this.animation + '-' + direction;
 			ul.classList.add( cls );
 			ul.addEventListener( 'animationend', () => ul.classList.remove( cls ), { once: true } );
-		}
-
-		/* -----------------------------------------------------------------------
-		 * Accordion mode
-		 * -------------------------------------------------------------------- */
-
-		_bindAccordionEvents() {
-			this.root.addEventListener( 'click', ( e ) => {
-				const btn = e.target.closest( '[data-drillnav-item-id]' );
-				if ( btn && this.root.contains( btn ) ) {
-					e.preventDefault();
-					this._toggleAccordionItem( btn ); // returns Promise; fire-and-forget is intentional
-				}
-			} );
-
-			this.root.addEventListener( 'keydown', ( e ) => {
-				if ( e.key === 'Escape' ) {
-					const openItem = e.target.closest( '.drillnav__item.is-open' );
-					if ( openItem ) {
-						const btn = openItem.querySelector( '[data-drillnav-item-id]' );
-						if ( btn ) {
-							e.preventDefault();
-							this._toggleAccordionItem( btn );
-							btn.focus( { preventScroll: true } );
-						}
-					}
-				}
-			} );
-		}
-
-		/** @param {HTMLButtonElement} btn */
-		async _toggleAccordionItem( btn ) {
-			const li      = btn.closest( '.drillnav__item' );
-			const sublist = li ? li.querySelector( '[data-drillnav-sub]' ) : null;
-			if ( ! li || ! sublist ) {
-				return;
-			}
-			const isOpen = li.classList.contains( 'is-open' );
-
-			// Lazy-load children before opening if not yet loaded.
-			if ( ! isOpen && this.accordionLazy && btn.dataset.drillnavLazy && ! sublist.children.length ) {
-				btn.setAttribute( 'aria-busy', 'true' );
-				const children = await this._lazyLoadAccordionChildren( btn );
-				btn.removeAttribute( 'aria-busy' );
-				if ( children && children.length ) {
-					children.forEach( ( item ) => sublist.appendChild( this._buildAccordionItem( item ) ) );
-				}
-				delete btn.dataset.drillnavLazy;
-			}
-
-			const itemTitle = linkLabel( li.querySelector( '.drillnav__link' ) );
-			const itemId    = parseInt( btn.dataset.drillnavItemId, 10 ) || 0;
-
-			if ( isOpen ) {
-				sublist.style.maxHeight = '0';
-				li.classList.remove( 'is-open' );
-				btn.setAttribute( 'aria-expanded', 'false' );
-				sublist.setAttribute( 'aria-hidden', 'true' );
-			} else {
-				sublist.style.maxHeight = sublist.scrollHeight + 'px';
-				li.classList.add( 'is-open' );
-				btn.setAttribute( 'aria-expanded', 'true' );
-				sublist.setAttribute( 'aria-hidden', 'false' );
-				this._recalcParentHeights( sublist );
-			}
-
-			this._pushEvent( 'accordion', {
-				drillnav_item_id:    itemId,
-				drillnav_item_title: itemTitle,
-				drillnav_action:     isOpen ? 'collapse' : 'expand',
-			} );
-		}
-
-		/** @param {HTMLButtonElement} btn */
-		async _lazyLoadAccordionChildren( btn ) {
-			const postId   = parseInt( btn.dataset.drillnavItemId, 10 );
-			const postType = btn.dataset.drillnavItemType || 'page';
-			const cacheKey = postId + ':' + postType;
-			try {
-				const preloaded = this.preloadCache.get( cacheKey );
-				const children  = preloaded !== undefined
-					? await preloaded
-					: await fetchChildren( postId, postType, this.excludeIds );
-				return children;
-			} catch {
-				return null;
-			}
-		}
-
-		/** @param {object} item */
-		_buildAccordionItem( item ) {
-			const li  = document.createElement( 'li' );
-			const row = document.createElement( 'div' );
-			li.setAttribute( 'role', 'listitem' );
-			li.className  = 'drillnav__item';
-			row.className = 'drillnav__row';
-
-			if ( item.is_current ) {
-				li.classList.add( 'drillnav__item--current' );
-			}
-			if ( item.has_children ) {
-				li.classList.add( 'drillnav__item--has-children' );
-			}
-
-			const a       = document.createElement( 'a' );
-			a.className   = 'drillnav__link';
-			a.href        = item.url;
-			a.textContent = decodeEntities( item.title );
-			if ( item.is_current ) {
-				a.setAttribute( 'aria-current', 'page' );
-			}
-			row.appendChild( a );
-			applyItemExtras( row, a, item );
-
-			if ( item.has_children ) {
-				const btn = document.createElement( 'button' );
-				btn.type  = 'button';
-				btn.className = 'drillnav__expand-btn';
-				btn.setAttribute( 'aria-expanded', 'false' );
-				btn.setAttribute(
-					'aria-label',
-					( window.drillnavL10n
-						? window.drillnavL10n.showSubPages.replace( '%s', decodeEntities( item.title ) )
-						: 'Show sub-pages of ' + decodeEntities( item.title ) )
-				);
-				btn.setAttribute( 'data-drillnav-item-id',   String( item.id ) );
-				btn.setAttribute( 'data-drillnav-item-type', item.post_type || 'page' );
-				if ( this.accordionLazy ) {
-					btn.setAttribute( 'data-drillnav-lazy', '1' );
-				}
-
-				const arrow     = document.createElement( 'span' );
-				arrow.className = 'drillnav__arrow';
-				arrow.setAttribute( 'aria-hidden', 'true' );
-				arrow.textContent = expandIconChar();
-				btn.appendChild( arrow );
-				row.appendChild( btn );
-
-				const sublist = document.createElement( 'ul' );
-				sublist.className = 'drillnav__sublist';
-				sublist.setAttribute( 'role', 'list' );
-				sublist.setAttribute( 'data-drillnav-sub', '' );
-				sublist.setAttribute( 'aria-hidden', 'true' );
-				li.appendChild( row );
-				li.appendChild( sublist );
-				return li;
-			}
-
-			li.appendChild( row );
-			return li;
-		}
-
-		/** Recalculates max-height on all open ancestor sublists after a nested open. */
-		_recalcParentHeights( el ) {
-			let node = el.parentElement;
-			while ( node && node !== this.root ) {
-				if ( node.dataset.drillnavSub !== undefined && node.style.maxHeight ) {
-					node.style.maxHeight = node.scrollHeight + 'px';
-				}
-				node = node.parentElement;
-			}
-		}
-
-		/** Opens the path to the current page on initial render. */
-		_autoExpandAccordion() {
-			const ancestorIds = new Set(
-				( this.data.ancestors || [] ).map( ( a ) => String( a.id ) )
-			);
-			ancestorIds.forEach( ( id ) => {
-				const btn = this.root.querySelector( '[data-drillnav-item-id="' + id + '"]' );
-				if ( btn ) {
-					this._toggleAccordionItem( btn );
-				}
-			} );
 		}
 
 		/** @returns {boolean} */
@@ -962,6 +633,10 @@
 	/* -------------------------------------------------------------------------
 	 * Bootstrap: initialise every .drillnav element on the page
 	 * ---------------------------------------------------------------------- */
+
+	window.DrillNav = {
+		helpers: { restUrl, fetchChildren, decodeEntities, linkLabel, expandIconChar, applyItemExtras },
+	};
 
 	function init() {
 		document.querySelectorAll( '.drillnav[data-drillnav-instance]' ).forEach( ( el ) => {

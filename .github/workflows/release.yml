@@ -59,6 +59,18 @@ jobs:
             test -f "$f" || { echo "::error::Pro-Datei $f nicht gefunden"; exit 1; }
             rm "$f"
           done
+          # Pro-Codeblöcke entfernen wie der Freemius-Präprozessor:
+          # if ( drillnav_fs()->is__premium_only() ) { … } und *__premium_only-Methoden.
+          php "$GITHUB_WORKSPACE/.github/scripts/strip-premium-code.php" .
+          # Die Free-Version darf keinen Pro-Code mehr enthalten (WP.org Guideline 5).
+          LEFTOVERS=$(grep -rnE --include='*.php' --include='*.js' --include='*.css' \
+            '__premium_only|drillnav__search-input|data-drillnav-sub|drawer-effect-glass|tracking_config|frontend-pro|block-editor-pro|admin-pro|navigation-accordion|navigation-pro-setup|settings-preview-(pro|search)' . \
+            | grep -vE '^(\./)?vendor/' | grep -v '@fs_premium_only' || true)
+          if [ -n "$LEFTOVERS" ]; then
+            echo "::error::Pro-Code in der Free-Version gefunden"
+            echo "$LEFTOVERS"
+            exit 1
+          fi
           # Freemius setzt is_premium auf false und entfernt den Gatekeeper.
           sed -i "s/'is_premium'          => true/'is_premium'          => false/" "$SLUG.php"
           sed -i "/wp_org_gatekeeper/d" "$SLUG.php"

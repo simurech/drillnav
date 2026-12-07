@@ -267,18 +267,6 @@ class Admin {
 			)
 		);
 
-		add_settings_field(
-			'menu_id',
-			__( 'Navigation menu source', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_menu_select' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_general',
-			array(
-				'key'  => 'menu_id',
-				'help' => __( 'Use a WordPress navigation menu instead of the page hierarchy. Pairs with WooCommerce for hybrid menus (product categories added automatically as sub-items). Can be overridden per block or shortcode.', 'drillnav-drilldown-navigation' ),
-			)
-		);
-
 		// --- Appearance section ---
 		add_settings_section(
 			'drillnav_appearance',
@@ -329,22 +317,7 @@ class Admin {
 				'options'     => array(
 					'list'       => __( 'List (default)', 'drillnav-drilldown-navigation' ),
 					'horizontal' => __( 'Horizontal', 'drillnav-drilldown-navigation' ),
-					'accordion'  => __( 'Accordion (Pro)', 'drillnav-drilldown-navigation' ),
 				),
-				'pro_options' => array( 'accordion' ),
-			)
-		);
-
-		add_settings_field(
-			'accordion_lazy',
-			__( 'Lazy-load Accordion', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_checkbox_pro' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_appearance',
-			array(
-				'key'         => 'accordion_lazy',
-				'label'       => __( 'Load accordion child levels on demand via REST API.', 'drillnav-drilldown-navigation' ),
-				'description' => __( 'Only applies when Layout is Accordion. Reduces initial page weight on large trees.', 'drillnav-drilldown-navigation' ),
 			)
 		);
 
@@ -360,37 +333,8 @@ class Admin {
 					'default'     => __( 'Default', 'drillnav-drilldown-navigation' ),
 					'compact'     => __( 'Compact', 'drillnav-drilldown-navigation' ),
 					'comfortable' => __( 'Comfortable', 'drillnav-drilldown-navigation' ),
-					'cards'       => __( 'Cards (Pro)', 'drillnav-drilldown-navigation' ),
 				),
-				'pro_options' => array( 'cards' ),
-				'help'        => __( 'Controls spacing and visual density. "Cards" requires DrillNav Pro.', 'drillnav-drilldown-navigation' ),
-			)
-		);
-
-		add_settings_field(
-			'search_filter',
-			__( 'Search / Filter', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_checkbox_pro' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_appearance',
-			array(
-				'key'         => 'search_filter',
-				'label'       => __( 'Show a live text filter above navigation items.', 'drillnav-drilldown-navigation' ),
-				'description' => __( 'Available for List and Horizontal layouts only.', 'drillnav-drilldown-navigation' ),
-			)
-		);
-
-		add_settings_field(
-			'search_filter_min_items',
-			__( 'Search filter min. items', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_number' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_appearance',
-			array(
-				'key'  => 'search_filter_min_items',
-				'min'  => 0,
-				'max'  => 50,
-				'help' => __( 'Only show the search field when the current level has at least this many items. 0 = always show. Default: 5.', 'drillnav-drilldown-navigation' ),
+				'help'        => __( 'Controls spacing and visual density.', 'drillnav-drilldown-navigation' ),
 			)
 		);
 
@@ -445,119 +389,6 @@ class Admin {
 					'fade'  => __( 'Fade', 'drillnav-drilldown-navigation' ),
 					'none'  => __( 'None', 'drillnav-drilldown-navigation' ),
 				),
-			)
-		);
-
-		add_settings_field(
-			'drawer_effect',
-			__( 'Drawer effect', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_select_pro' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_behavior',
-			array(
-				'key'     => 'drawer_effect',
-				'options' => array(
-					'default'        => __( 'Default (solid background)', 'drillnav-drilldown-navigation' ),
-					'glassmorphism'  => __( 'Glassmorphism (blur + transparency)', 'drillnav-drilldown-navigation' ),
-				),
-				'help'    => __( 'Only applies when Mobile hamburger toggle is enabled.', 'drillnav-drilldown-navigation' ),
-			)
-		);
-
-		add_settings_field(
-			'drawer_position',
-			__( 'Drawer position', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_select_pro' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_behavior',
-			array(
-				'key'     => 'drawer_position',
-				'options' => array(
-					'left'  => __( 'Slide in from left (default)', 'drillnav-drilldown-navigation' ),
-					'right' => __( 'Slide in from right', 'drillnav-drilldown-navigation' ),
-				),
-			)
-		);
-
-		add_settings_field(
-			'mobile_toggle_type',
-			__( 'Mobile toggle type', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_select_pro' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_behavior',
-			array(
-				'key'     => 'mobile_toggle_type',
-				'options' => array(
-					'drawer'     => __( 'Side drawer (default)', 'drillnav-drilldown-navigation' ),
-					'fullscreen' => __( 'Fullscreen overlay', 'drillnav-drilldown-navigation' ),
-				),
-				'help'    => __( 'Only applies when Mobile hamburger toggle is enabled.', 'drillnav-drilldown-navigation' ),
-			)
-		);
-
-		add_settings_field(
-			'mobile_breakpoint',
-			__( 'Mobile breakpoint', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_number' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_behavior',
-			array(
-				'key'  => 'mobile_breakpoint',
-				'min'  => 320,
-				'max'  => 1920,
-				'help' => __( 'Viewport width in pixels at which the navigation switches to mobile mode (hamburger toggle). Default: 768.', 'drillnav-drilldown-navigation' ),
-			)
-		);
-
-		add_settings_field(
-			'expand_icon',
-			__( 'Expand arrow icon', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_icon_select_pro' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_behavior',
-			array(
-				'key'     => 'expand_icon',
-				'options' => array( '›', '→', '▶', '▸', '⟩', '+', '»', '↓' ),
-				'help'    => __( 'Icon shown on items that have child pages.', 'drillnav-drilldown-navigation' ),
-			)
-		);
-
-		add_settings_field(
-			'back_icon',
-			__( 'Back button icon', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_icon_select_pro' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_behavior',
-			array(
-				'key'     => 'back_icon',
-				'options' => array( '←', '‹', '◀', '◂', '⟨', '↑', '«' ),
-				'help'    => __( 'Icon shown on the back navigation button.', 'drillnav-drilldown-navigation' ),
-			)
-		);
-
-		add_settings_field(
-			'ajax_content',
-			__( 'AJAX content loading', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span> <span class="drillnav-beta-badge">BETA</span>',
-			array( $this, 'field_checkbox_pro' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_behavior',
-			array(
-				'key'         => 'ajax_content',
-				'label'       => __( 'Replace page content on navigation click without a full page reload.', 'drillnav-drilldown-navigation' ),
-				'description' => __( 'Enables SPA-style navigation. Uses the History API and a REST endpoint to load content into the configured content selector.', 'drillnav-drilldown-navigation' ),
-			)
-		);
-
-		add_settings_field(
-			'content_selector',
-			__( 'Content selector', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_text_pro' ),
-			'drillnav-drilldown-navigation',
-			'drillnav_behavior',
-			array(
-				'key'         => 'content_selector',
-				'placeholder' => 'main',
-				'help'        => __( 'CSS selector for the element whose content will be replaced (e.g. main, #content, .entry-content). Only relevant when AJAX content loading is enabled.', 'drillnav-drilldown-navigation' ),
 			)
 		);
 
@@ -660,6 +491,198 @@ class Admin {
 			)
 		);
 
+
+		if ( drillnav_fs()->is__premium_only() ) {
+			if ( $this->is_pro_active() ) {
+				$this->register_pro_settings__premium_only();
+			}
+		}
+	}
+
+	/**
+	 * Registers the Pro settings fields and sections (DrillNav Pro only).
+	 */
+	private function register_pro_settings__premium_only(): void {
+		// Pro layout and preset options.
+		add_filter(
+			'drillnav_admin_select_options',
+			static function ( array $options, string $key ): array {
+				if ( 'layout' === $key ) {
+					$options['accordion'] = __( 'Accordion', 'drillnav-drilldown-navigation' );
+				} elseif ( 'style_preset' === $key ) {
+					$options['cards'] = __( 'Cards', 'drillnav-drilldown-navigation' );
+				}
+				return $options;
+			},
+			10,
+			2
+		);
+
+
+		add_settings_field(
+			'menu_id',
+			__( 'Navigation menu source', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
+			array( $this, 'field_menu_select__premium_only' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_general',
+			array(
+				'key'  => 'menu_id',
+				'help' => __( 'Use a WordPress navigation menu instead of the page hierarchy. Pairs with WooCommerce for hybrid menus (product categories added automatically as sub-items). Can be overridden per block or shortcode.', 'drillnav-drilldown-navigation' ),
+			)
+		);
+
+		add_settings_field(
+			'accordion_lazy',
+			__( 'Lazy-load Accordion', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
+			array( $this, 'field_checkbox_pro__premium_only' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_appearance',
+			array(
+				'key'         => 'accordion_lazy',
+				'label'       => __( 'Load accordion child levels on demand via REST API.', 'drillnav-drilldown-navigation' ),
+				'description' => __( 'Only applies when Layout is Accordion. Reduces initial page weight on large trees.', 'drillnav-drilldown-navigation' ),
+			)
+		);
+
+		add_settings_field(
+			'search_filter',
+			__( 'Search / Filter', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
+			array( $this, 'field_checkbox_pro__premium_only' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_appearance',
+			array(
+				'key'         => 'search_filter',
+				'label'       => __( 'Show a live text filter above navigation items.', 'drillnav-drilldown-navigation' ),
+				'description' => __( 'Available for List and Horizontal layouts only.', 'drillnav-drilldown-navigation' ),
+			)
+		);
+
+		add_settings_field(
+			'search_filter_min_items',
+			__( 'Search filter min. items', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
+			array( $this, 'field_number' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_appearance',
+			array(
+				'key'  => 'search_filter_min_items',
+				'min'  => 0,
+				'max'  => 50,
+				'help' => __( 'Only show the search field when the current level has at least this many items. 0 = always show. Default: 5.', 'drillnav-drilldown-navigation' ),
+			)
+		);
+
+		add_settings_field(
+			'drawer_effect',
+			__( 'Drawer effect', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
+			array( $this, 'field_select_pro__premium_only' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_behavior',
+			array(
+				'key'     => 'drawer_effect',
+				'options' => array(
+					'default'        => __( 'Default (solid background)', 'drillnav-drilldown-navigation' ),
+					'glassmorphism'  => __( 'Glassmorphism (blur + transparency)', 'drillnav-drilldown-navigation' ),
+				),
+				'help'    => __( 'Only applies when Mobile hamburger toggle is enabled.', 'drillnav-drilldown-navigation' ),
+			)
+		);
+
+		add_settings_field(
+			'drawer_position',
+			__( 'Drawer position', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
+			array( $this, 'field_select_pro__premium_only' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_behavior',
+			array(
+				'key'     => 'drawer_position',
+				'options' => array(
+					'left'  => __( 'Slide in from left (default)', 'drillnav-drilldown-navigation' ),
+					'right' => __( 'Slide in from right', 'drillnav-drilldown-navigation' ),
+				),
+			)
+		);
+
+		add_settings_field(
+			'mobile_toggle_type',
+			__( 'Mobile toggle type', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
+			array( $this, 'field_select_pro__premium_only' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_behavior',
+			array(
+				'key'     => 'mobile_toggle_type',
+				'options' => array(
+					'drawer'     => __( 'Side drawer (default)', 'drillnav-drilldown-navigation' ),
+					'fullscreen' => __( 'Fullscreen overlay', 'drillnav-drilldown-navigation' ),
+				),
+				'help'    => __( 'Only applies when Mobile hamburger toggle is enabled.', 'drillnav-drilldown-navigation' ),
+			)
+		);
+
+		add_settings_field(
+			'mobile_breakpoint',
+			__( 'Mobile breakpoint', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
+			array( $this, 'field_number' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_behavior',
+			array(
+				'key'  => 'mobile_breakpoint',
+				'min'  => 320,
+				'max'  => 1920,
+				'help' => __( 'Viewport width in pixels at which the navigation switches to mobile mode (hamburger toggle). Default: 768.', 'drillnav-drilldown-navigation' ),
+			)
+		);
+
+		add_settings_field(
+			'expand_icon',
+			__( 'Expand arrow icon', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
+			array( $this, 'field_icon_select_pro__premium_only' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_behavior',
+			array(
+				'key'     => 'expand_icon',
+				'options' => array( '›', '→', '▶', '▸', '⟩', '+', '»', '↓' ),
+				'help'    => __( 'Icon shown on items that have child pages.', 'drillnav-drilldown-navigation' ),
+			)
+		);
+
+		add_settings_field(
+			'back_icon',
+			__( 'Back button icon', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
+			array( $this, 'field_icon_select_pro__premium_only' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_behavior',
+			array(
+				'key'     => 'back_icon',
+				'options' => array( '←', '‹', '◀', '◂', '⟨', '↑', '«' ),
+				'help'    => __( 'Icon shown on the back navigation button.', 'drillnav-drilldown-navigation' ),
+			)
+		);
+
+		add_settings_field(
+			'ajax_content',
+			__( 'AJAX content loading', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span> <span class="drillnav-beta-badge">BETA</span>',
+			array( $this, 'field_checkbox_pro__premium_only' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_behavior',
+			array(
+				'key'         => 'ajax_content',
+				'label'       => __( 'Replace page content on navigation click without a full page reload.', 'drillnav-drilldown-navigation' ),
+				'description' => __( 'Enables SPA-style navigation. Uses the History API and a REST endpoint to load content into the configured content selector.', 'drillnav-drilldown-navigation' ),
+			)
+		);
+
+		add_settings_field(
+			'content_selector',
+			__( 'Content selector', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
+			array( $this, 'field_text_pro__premium_only' ),
+			'drillnav-drilldown-navigation',
+			'drillnav_behavior',
+			array(
+				'key'         => 'content_selector',
+				'placeholder' => 'main',
+				'help'        => __( 'CSS selector for the element whose content will be replaced (e.g. main, #content, .entry-content). Only relevant when AJAX content loading is enabled.', 'drillnav-drilldown-navigation' ),
+			)
+		);
 		// --- WooCommerce display section (Pro) ---
 		add_settings_section(
 			'drillnav_woo_display',
@@ -671,7 +694,7 @@ class Admin {
 		add_settings_field(
 			'woo_group_title',
 			__( 'Shop root label', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_text_pro' ),
+			array( $this, 'field_text_pro__premium_only' ),
 			'drillnav-drilldown-navigation',
 			'drillnav_woo_display',
 			array(
@@ -684,7 +707,7 @@ class Admin {
 		add_settings_field(
 			'woo_hide_empty',
 			__( 'Hide empty categories', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_checkbox_pro' ),
+			array( $this, 'field_checkbox_pro__premium_only' ),
 			'drillnav-drilldown-navigation',
 			'drillnav_woo_display',
 			array(
@@ -697,7 +720,7 @@ class Admin {
 		add_settings_field(
 			'woo_show_uncategorized',
 			__( 'Show "Uncategorized"', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_checkbox_pro' ),
+			array( $this, 'field_checkbox_pro__premium_only' ),
 			'drillnav-drilldown-navigation',
 			'drillnav_woo_display',
 			array(
@@ -709,7 +732,7 @@ class Admin {
 		add_settings_field(
 			'woo_show_count',
 			__( 'Show product counts', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_checkbox_pro' ),
+			array( $this, 'field_checkbox_pro__premium_only' ),
 			'drillnav-drilldown-navigation',
 			'drillnav_woo_display',
 			array(
@@ -721,7 +744,7 @@ class Admin {
 		add_settings_field(
 			'woo_excluded_categories',
 			__( 'Exclude categories', 'drillnav-drilldown-navigation' ) . ' <span class="drillnav-pro-badge-inline">PRO</span>',
-			array( $this, 'field_woo_excluded_categories' ),
+			array( $this, 'field_woo_excluded_categories__premium_only' ),
 			'drillnav-drilldown-navigation',
 			'drillnav_woo_display',
 			array( 'key' => 'woo_excluded_categories' )
@@ -750,7 +773,7 @@ class Admin {
 		add_settings_field(
 			'woo_attribute_filters',
 			__( 'Attribute filter rules', 'drillnav-drilldown-navigation' ),
-			array( $this, 'field_woo_attribute_filters' ),
+			array( $this, 'field_woo_attribute_filters__premium_only' ),
 			'drillnav-drilldown-navigation',
 			'drillnav_woo_filters',
 			array( 'key' => 'woo_attribute_filters' )
@@ -819,7 +842,7 @@ class Admin {
 			add_settings_field(
 				$field_key,
 				esc_html( $field_cfg['label'] ),
-				array( $this, 'field_text_pro' ),
+				array( $this, 'field_text_pro__premium_only' ),
 				'drillnav-drilldown-navigation',
 				'drillnav_customize',
 				array(
@@ -840,7 +863,7 @@ class Admin {
 		add_settings_field(
 			'tracking_enabled',
 			__( 'Enable tracking', 'drillnav-drilldown-navigation' ),
-			array( $this, 'field_checkbox_pro' ),
+			array( $this, 'field_checkbox_pro__premium_only' ),
 			'drillnav-drilldown-navigation',
 			'drillnav_tracking',
 			array(
@@ -872,7 +895,7 @@ class Admin {
 			add_settings_field(
 				$ev_cfg['enabled_key'],
 				esc_html( $ev_cfg['label'] ),
-				array( $this, 'field_tracking_event' ),
+				array( $this, 'field_tracking_event__premium_only' ),
 				'drillnav-drilldown-navigation',
 				'drillnav_tracking',
 				array(
@@ -885,7 +908,7 @@ class Admin {
 	}
 
 	/** @param array<string,mixed> $args */
-	public function field_tracking_event( array $args ): void {
+	public function field_tracking_event__premium_only( array $args ): void {
 		$enabled_key = $args['enabled_key'];
 		$name_key    = $args['name_key'];
 		$placeholder = $args['placeholder'] ?? '';
@@ -973,9 +996,26 @@ class Admin {
 				'clearing'   => __( 'Clearing…', 'drillnav-drilldown-navigation' ),
 				'cleared'    => __( 'Cache cleared successfully.', 'drillnav-drilldown-navigation' ),
 				'error'      => __( 'Could not clear cache. Please try again.', 'drillnav-drilldown-navigation' ),
-				'isPro'      => $this->is_pro_active(),
 			)
 		);
+
+		if ( drillnav_fs()->is__premium_only() ) {
+			if ( $this->is_pro_active() ) {
+				wp_enqueue_style(
+					'drillnav-frontend-pro-preview',
+					DRILLNAV_PLUGIN_URL . 'assets/css/frontend-pro.css',
+					array( 'drillnav-frontend-preview' ),
+					DRILLNAV_VERSION
+				);
+				wp_enqueue_script(
+					'drillnav-admin-pro',
+					DRILLNAV_PLUGIN_URL . 'assets/js/admin-pro.js',
+					array( 'drillnav-admin' ),
+					DRILLNAV_VERSION,
+					true
+				);
+			}
+		}
 	}
 
 	/** Enqueues the onboarding dismiss script on all admin pages (until dismissed). */
@@ -1157,29 +1197,22 @@ class Admin {
 
 	/** @param array<string,mixed> $args */
 	public function field_select( array $args ): void {
-		$value       = (string) $this->settings->get( $args['key'] );
-		$id          = 'drillnav_' . $args['key'];
-		$options     = $args['options'] ?? array();
-		$pro_options = $args['pro_options'] ?? array();
-		$is_pro      = $this->is_pro_active();
+		$value   = (string) $this->settings->get( $args['key'] );
+		$id      = 'drillnav_' . $args['key'];
+		$options = (array) apply_filters( 'drillnav_admin_select_options', $args['options'] ?? array(), (string) $args['key'] );
 
 		printf( '<select id="%s" name="drillnav_settings[%s]">', esc_attr( $id ), esc_attr( $args['key'] ) );
 		foreach ( $options as $opt_value => $opt_label ) {
-			$locked = ! $is_pro && in_array( (string) $opt_value, $pro_options, true );
 			printf(
-				'<option value="%s" %s %s>%s</option>',
+				'<option value="%s" %s>%s</option>',
 				esc_attr( (string) $opt_value ),
 				selected( $value, (string) $opt_value, false ),
-				$locked ? 'disabled' : '',
 				esc_html( (string) $opt_label )
 			);
 		}
 		echo '</select>';
-		if ( ! $is_pro && $pro_options ) {
-			printf(
-				'<p class="description">%s</p>',
-				esc_html__( 'Options marked "(Pro)" require an active DrillNav Pro license and cannot be selected here.', 'drillnav-drilldown-navigation' )
-			);
+		if ( ! empty( $args['help'] ) ) {
+			printf( '<p class="description">%s</p>', esc_html( $args['help'] ) );
 		}
 	}
 
@@ -1224,7 +1257,7 @@ class Admin {
 	}
 
 	/** @param array<string,mixed> $args */
-	public function field_select_pro( array $args ): void {
+	public function field_select_pro__premium_only( array $args ): void {
 		if ( ! $this->is_pro_active() ) {
 			$options = $args['options'] ?? array();
 			echo '<select disabled>';
@@ -1248,7 +1281,7 @@ class Admin {
 	 *
 	 * @param array<string,mixed> $args
 	 */
-	public function field_icon_select_pro( array $args ): void {
+	public function field_icon_select_pro__premium_only( array $args ): void {
 		$key     = $args['key'];
 		$options = $args['options'] ?? array();
 		if ( ! $this->is_pro_active() ) {
@@ -1281,7 +1314,7 @@ class Admin {
 	}
 
 	/** @param array<string,mixed> $args */
-	public function field_text_pro( array $args ): void {
+	public function field_text_pro__premium_only( array $args ): void {
 		if ( ! $this->is_pro_active() ) {
 			printf(
 				'<input type="text" class="regular-text" disabled placeholder="%s">',
@@ -1301,7 +1334,7 @@ class Admin {
 	}
 
 	/** @param array<string,mixed> $args */
-	public function field_checkbox_pro( array $args ): void {
+	public function field_checkbox_pro__premium_only( array $args ): void {
 		$key   = $args['key'];
 		$label = $args['label'] ?? '';
 		if ( ! $this->is_pro_active() ) {
@@ -1330,7 +1363,7 @@ class Admin {
 	}
 
 	/** @param array<string,mixed> $args */
-	public function field_menu_select( array $args ): void {
+	public function field_menu_select__premium_only( array $args ): void {
 		if ( ! $this->is_pro_active() ) {
 			echo '<select disabled><option>' . esc_html__( '— Page hierarchy (default) —', 'drillnav-drilldown-navigation' ) . '</option></select>';
 			echo '<p class="description">' . esc_html__( 'Available in DrillNav Pro.', 'drillnav-drilldown-navigation' ) . '</p>';
@@ -1368,7 +1401,7 @@ class Admin {
 	 *
 	 * @param array<string,mixed> $args
 	 */
-	public function field_woo_excluded_categories( array $args ): void {
+	public function field_woo_excluded_categories__premium_only( array $args ): void {
 		if ( ! $this->is_pro_active() ) {
 			printf(
 				'<label><input type="checkbox" disabled> %s</label>',
@@ -1417,7 +1450,7 @@ class Admin {
 	}
 
 	/** @param array<string,mixed> $args */
-	public function field_woo_attribute_filters( array $args ): void {
+	public function field_woo_attribute_filters__premium_only( array $args ): void {
 		// Non-Pro: show a locked placeholder (section description already explains why).
 		if ( ! $this->is_pro_active() ) {
 			printf(

@@ -58,6 +58,11 @@ class Block {
 			if ( $this->settings->get( 'load_a11y_css' ) ) {
 				$style_handles[] = 'drillnav-a11y';
 			}
+			if ( drillnav_fs()->is__premium_only() ) {
+				if ( \DrillNav\Plugin::is_pro() && $this->settings->get( 'load_css' ) ) {
+					$style_handles[] = 'drillnav-frontend-pro';
+				}
+			}
 			if ( $style_handles ) {
 				$block_args['style_handles'] = $style_handles;
 			}
@@ -83,6 +88,7 @@ class Block {
 				'wp-block-editor',
 				'wp-components',
 				'wp-i18n',
+				'wp-hooks',
 				'wp-server-side-render',
 			),
 			DRILLNAV_VERSION,
@@ -95,16 +101,31 @@ class Block {
 			DRILLNAV_PLUGIN_DIR . 'languages'
 		);
 
-		$is_pro      = \DrillNav\Plugin::is_pro();
-		$upgrade_url = ( ! $is_pro && function_exists( 'drillnav_fs' ) ) ? drillnav_fs()->get_upgrade_url() : '';
+		$upgrade_url = drillnav_fs()->get_upgrade_url();
 		wp_localize_script(
 			'drillnav-block-editor',
 			'drillnavBlock',
 			array(
-				'isPro'      => $is_pro,
 				'upgradeUrl' => is_string( $upgrade_url ) && '' !== $upgrade_url ? $upgrade_url : '#',
 			)
 		);
+
+		if ( drillnav_fs()->is__premium_only() ) {
+			if ( \DrillNav\Plugin::is_pro() ) {
+				wp_enqueue_script(
+					'drillnav-block-editor-pro',
+					DRILLNAV_PLUGIN_URL . 'assets/js/block-editor-pro.js',
+					array( 'drillnav-block-editor', 'wp-hooks', 'wp-api-fetch' ),
+					DRILLNAV_VERSION,
+					true
+				);
+				wp_set_script_translations(
+					'drillnav-block-editor-pro',
+					'drillnav-drilldown-navigation',
+					DRILLNAV_PLUGIN_DIR . 'languages'
+				);
+			}
+		}
 	}
 
 	/**
@@ -132,10 +153,7 @@ class Block {
 		if ( $this->settings->get( 'load_a11y_css' ) ) {
 			wp_enqueue_style( 'drillnav-a11y' );
 		}
-		if ( \DrillNav\Plugin::is_pro() ) {
-			wp_enqueue_style( 'dashicons' ); // Per-item icon support (Pro).
-		}
-		wp_enqueue_script( 'drillnav-frontend' );
+		\DrillNav\Plugin::enqueue_frontend_script();
 
 		$instance          = 'drillnav-block-' . uniqid();
 		$use_block_wrapper = true;
@@ -150,24 +168,9 @@ class Block {
 	 * frontend JS for lazy-loading children.
 	 */
 	public function register_rest_routes(): void {
-		// AJAX content loading is a Pro feature – don't expose the endpoint otherwise.
-		if ( \DrillNav\Plugin::is_pro() ) {
-			register_rest_route(
-				'drillnav/v1',
-				'/content',
-				array(
-					'methods'             => \WP_REST_Server::READABLE,
-					'callback'            => array( $this, 'rest_content' ),
-					'permission_callback' => '__return_true',
-					'args'                => array(
-						'url' => array(
-							'type'              => 'string',
-							'required'          => true,
-							'sanitize_callback' => 'esc_url_raw',
-						),
-					),
-				)
-			);
+		// AJAX content loading (Pro) – the endpoint only exists with DrillNav Pro.
+		if ( drillnav_fs()->is__premium_only() ) {
+			$this->register_content_route__premium_only();
 		}
 
 		register_rest_route(
@@ -198,13 +201,36 @@ class Block {
 		);
 	}
 
+	/** Registers the AJAX content endpoint (Pro, only with an active licence). */
+	private function register_content_route__premium_only(): void {
+		if ( ! \DrillNav\Plugin::is_pro() ) {
+			return;
+		}
+		register_rest_route(
+			'drillnav/v1',
+			'/content',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'rest_content__premium_only' ),
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'url' => array(
+						'type'              => 'string',
+						'required'          => true,
+						'sanitize_callback' => 'esc_url_raw',
+					),
+				),
+			)
+		);
+	}
+
 	/**
 	 * REST handler: returns rendered page content for AJAX content loading.
 	 *
 	 * @param \WP_REST_Request $request
 	 * @return \WP_REST_Response|\WP_Error
 	 */
-	public function rest_content( \WP_REST_Request $request ) {
+	public function rest_content__premium_only( \WP_REST_Request $request ) {
 		$url     = (string) $request->get_param( 'url' );
 		$post_id = url_to_postid( $url );
 
@@ -407,6 +433,30 @@ class Block {
 			$args['style_preset'] = sanitize_key( (string) $attributes['stylePreset'] );
 		}
 
+		if ( drillnav_fs()->is__premium_only() ) {
+			$args = $this->pro_attributes_to_args__premium_only( $attributes, $args );
+		}
+		if ( isset( $attributes['title'] ) && '' !== $attributes['title'] ) {
+			$args['nav_title'] = sanitize_text_field( (string) $attributes['title'] );
+		}
+		if ( isset( $attributes['rootId'] ) && is_numeric( $attributes['rootId'] ) ) {
+			$args['root_id'] = max( -1, (int) $attributes['rootId'] );
+		}
+		if ( isset( $attributes['excludeIds'] ) && '' !== trim( (string) $attributes['excludeIds'] ) ) {
+			$args['exclude_ids'] = Settings::id_list( (string) $attributes['excludeIds'] );
+		}
+
+		return $args;
+	}
+
+	/**
+	 * Maps the Pro block attributes to navigator args.
+	 *
+	 * @param array<string,mixed> $attributes Block attributes.
+	 * @param array<string,mixed> $args       Args collected so far.
+	 * @return array<string,mixed>
+	 */
+	private function pro_attributes_to_args__premium_only( array $attributes, array $args ): array {
 		$granular_map = array(
 			'customFontSize'        => 'custom_font_size',
 			'customPaddingY'        => 'custom_padding_y',
@@ -435,15 +485,6 @@ class Block {
 		}
 		if ( isset( $attributes['ajaxContent'] ) ) {
 			$args['ajax_content'] = (bool) $attributes['ajaxContent'];
-		}
-		if ( isset( $attributes['title'] ) && '' !== $attributes['title'] ) {
-			$args['nav_title'] = sanitize_text_field( (string) $attributes['title'] );
-		}
-		if ( isset( $attributes['rootId'] ) && is_numeric( $attributes['rootId'] ) ) {
-			$args['root_id'] = max( -1, (int) $attributes['rootId'] );
-		}
-		if ( isset( $attributes['excludeIds'] ) && '' !== trim( (string) $attributes['excludeIds'] ) ) {
-			$args['exclude_ids'] = Settings::id_list( (string) $attributes['excludeIds'] );
 		}
 		if ( isset( $attributes['contentSelector'] ) && '' !== $attributes['contentSelector'] ) {
 			$args['content_selector'] = sanitize_text_field( (string) $attributes['contentSelector'] );

@@ -12,7 +12,11 @@ if ( ! current_user_can( 'manage_options' ) ) {
 	return;
 }
 
-$is_pro_active = \DrillNav\Plugin::is_pro();
+// Pro settings fields are only registered in DrillNav Pro with an active licence.
+$is_pro_active = false;
+if ( drillnav_fs()->is__premium_only() ) {
+	$is_pro_active = \DrillNav\Plugin::is_pro();
+}
 
 $upgrade_url = '';
 if ( function_exists( 'drillnav_fs' ) ) {
@@ -29,25 +33,28 @@ if ( ! is_array( $preview_opts ) ) {
 }
 $pv_scheme = sanitize_key( (string) ( $preview_opts['color_scheme'] ?? 'default' ) );
 
-// Pro layouts/presets fall back to their free default when no license is
-// active — mirrors the gating in includes/views/navigation.php so the
-// preview never shows a state the real frontend would refuse to render.
+// Unknown layouts/presets fall back to their free default, mirroring
+// includes/views/navigation.php.
 $pv_layout = sanitize_key( (string) ( $preview_opts['layout'] ?? 'list' ) );
-if ( 'accordion' === $pv_layout && ! $is_pro_active ) {
+if ( ! in_array( $pv_layout, array( 'list', 'horizontal' ), true ) ) {
 	$pv_layout = 'list';
 }
 $pv_preset = sanitize_key( (string) ( $preview_opts['style_preset'] ?? 'default' ) );
-if ( 'cards' === $pv_preset && ! $is_pro_active ) {
+if ( ! in_array( $pv_preset, array( 'default', 'compact', 'comfortable' ), true ) ) {
 	$pv_preset = 'default';
 }
 
-$pv_show_back     = ! empty( $preview_opts['show_back_button'] );
-$pv_multi_back    = $pv_show_back && ! empty( $preview_opts['multiple_back_buttons'] );
-$pv_search_filter = $is_pro_active && ! empty( $preview_opts['search_filter'] );
-$pv_expand_icon   = $is_pro_active ? (string) ( $preview_opts['expand_icon'] ?? '' ) : '';
-$pv_expand_icon   = '' !== $pv_expand_icon ? $pv_expand_icon : '›';
-$pv_back_icon     = $is_pro_active ? (string) ( $preview_opts['back_icon'] ?? '' ) : '';
-$pv_back_icon     = '' !== $pv_back_icon ? $pv_back_icon : '←';
+$pv_show_back   = ! empty( $preview_opts['show_back_button'] );
+$pv_multi_back  = $pv_show_back && ! empty( $preview_opts['multiple_back_buttons'] );
+$pv_expand_icon = '›';
+$pv_back_icon   = '←';
+$pv_css_map     = array( 'max_width' => '--drillnav-max-width' );
+
+if ( drillnav_fs()->is__premium_only() ) {
+	if ( $is_pro_active ) {
+		include __DIR__ . '/settings-preview-pro.php';
+	}
+}
 $pv_classes       = array( 'drillnav' );
 if ( 'default' !== $pv_scheme ) {
 	$pv_classes[] = 'drillnav--scheme-' . $pv_scheme;
@@ -58,18 +65,6 @@ if ( 'default' !== $pv_preset ) {
 if ( 'list' !== $pv_layout ) {
 	$pv_classes[] = 'drillnav--layout-' . $pv_layout;
 }
-$pv_css_map = array(
-	'max_width'               => '--drillnav-max-width',
-	'custom_font_size'        => '--drillnav-font-size',
-	'custom_padding_y'        => '--drillnav-item-padding-y',
-	'custom_padding_x'        => '--drillnav-item-padding-x',
-	'custom_border_radius'    => '--drillnav-border-radius',
-	'custom_transition_speed' => '--drillnav-transition-speed',
-	'custom_color_link'       => '--drillnav-color-link',
-	'custom_color_current_bg' => '--drillnav-color-current-bg',
-	'custom_color_hover'      => '--drillnav-color-btn-hover',
-	'custom_color_arrow'      => '--drillnav-color-arrow',
-);
 $pv_style_parts = array();
 foreach ( $pv_css_map as $setting_key => $css_var ) {
 	$val = sanitize_text_field( (string) ( $preview_opts[ $setting_key ] ?? '' ) );
@@ -370,9 +365,13 @@ $pv_style_attr = $pv_style_parts ? ' style="' . implode( ';', $pv_style_parts ) 
 					>
 						<?php $pv_nav_title = (string) ( $preview_opts['nav_title'] ?? '' ); ?>
 						<h2 class="drillnav__title" id="drillnav-preview-title"<?php echo '' === $pv_nav_title ? ' hidden' : ''; ?>><?php echo esc_html( $pv_nav_title ); ?></h2>
-						<div class="drillnav__search"<?php echo $pv_search_filter ? '' : ' hidden'; ?> id="drillnav-preview-search">
-							<input type="search" class="drillnav__search-input" placeholder="<?php esc_attr_e( 'Filter…', 'drillnav-drilldown-navigation' ); ?>" tabindex="-1" readonly>
-						</div>
+						<?php
+						if ( drillnav_fs()->is__premium_only() ) {
+							if ( $is_pro_active ) {
+								include __DIR__ . '/settings-preview-search.php';
+							}
+						}
+						?>
 						<div class="drillnav__back-wrap"<?php echo $pv_show_back ? '' : ' hidden'; ?>>
 							<a href="#" class="drillnav__back-btn" tabindex="-1">
 								<span class="drillnav__back-arrow" aria-hidden="true"><?php echo esc_html( $pv_back_icon ); ?></span>

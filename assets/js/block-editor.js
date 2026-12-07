@@ -12,7 +12,8 @@
 	'use strict';
 
 	const { registerBlockType }                = wp.blocks;
-	const { createElement: el, Fragment, useState, useEffect } = wp.element;
+	const { createElement: el, Fragment } = wp.element;
+	const { applyFilters }               = wp.hooks;
 	const { InspectorControls, useBlockProps } = wp.blockEditor;
 	const ServerSideRender                     = wp.serverSideRender;
 	const {
@@ -23,34 +24,10 @@
 		TextControl,
 		SelectControl,
 		Spinner,
-		Notice,
 	} = wp.components;
 	const { __ } = wp.i18n;
 
-	/* ------------------------------------------------------------------
-	 * Helper: Pro feature badge
-	 * ----------------------------------------------------------------- */
-	function ProBadge() {
-		return el(
-			'span',
-			{
-				style: {
-					display:       'inline-block',
-					marginLeft:    '0.4em',
-					padding:       '0.1em 0.4em',
-					background:    '#f0b429',
-					color:         '#000',
-					borderRadius:  '3px',
-					fontSize:      '0.7em',
-					fontWeight:    700,
-					verticalAlign: 'middle',
-					textTransform: 'uppercase',
-					letterSpacing: '0.05em',
-				},
-			},
-			'PRO'
-		);
-	}
+	const upgradeUrl = ( typeof drillnavBlock !== 'undefined' && drillnavBlock.upgradeUrl ) ? drillnavBlock.upgradeUrl : '#';
 
 	/* ------------------------------------------------------------------
 	 * Block definition
@@ -74,20 +51,6 @@
 				maxWidth,
 				multipleBackButtons,
 				stylePreset,
-				customFontSize,
-				customPaddingY,
-				customPaddingX,
-				customBorderRadius,
-				customTransitionSpeed,
-				customColorLink,
-				customColorCurrentBg,
-				customColorHover,
-				customColorArrow,
-				searchFilter,
-				accordionLazy,
-				menuId,
-				ajaxContent,
-				contentSelector,
 				title,
 				rootId,
 				excludeIds,
@@ -103,17 +66,6 @@
 			} else if ( typeof rootId === 'number' && rootId > 0 ) {
 				rootMode = 'page';
 			}
-
-			// Fetch WP nav menus for the Navigation Source selector (Pro).
-			const [ menus, setMenus ] = useState( [] );
-			useEffect( () => {
-				if ( ! isPro ) { return; }
-				wp.apiFetch( { path: '/wp/v2/menus?per_page=100' } )
-					.then( ( data ) => { if ( Array.isArray( data ) ) { setMenus( data ); } } )
-					.catch( () => {} );
-			}, [] );
-
-			const isPro = typeof drillnavBlock !== 'undefined' && drillnavBlock.isPro;
 
 			const blockProps = useBlockProps( {
 				className: 'drillnav-editor-preview',
@@ -208,39 +160,11 @@
 						el( SelectControl, {
 							label:    __( 'Display layout', 'drillnav-drilldown-navigation' ),
 							value:    layout,
-							options:  [
+							options:  applyFilters( 'drillnav.blockLayoutOptions', [
 								{ label: __( 'List (default)', 'drillnav-drilldown-navigation' ), value: 'list'       },
 								{ label: __( 'Horizontal', 'drillnav-drilldown-navigation' ),      value: 'horizontal' },
-								{ label: __( 'Accordion (Pro)', 'drillnav-drilldown-navigation' ), value: 'accordion'  },
-							],
+							] ),
 							onChange: ( val ) => setAttributes( { layout: val } ),
-						} )
-					),
-					'accordion' === layout && ! isPro && el( Notice,
-						{
-							status:        'warning',
-							isDismissible: false,
-						},
-						el( 'span', null,
-							__( 'This layout requires ', 'drillnav-drilldown-navigation' ),
-							el( 'strong', null, __( 'DrillNav Pro', 'drillnav-drilldown-navigation' ) ),
-							'. ',
-							el( 'a',
-								{
-									href:   ( typeof drillnavBlock !== 'undefined' && drillnavBlock.upgradeUrl ) ? drillnavBlock.upgradeUrl : '#',
-									target: '_blank',
-								},
-								__( 'Upgrade →', 'drillnav-drilldown-navigation' )
-							)
-						)
-					),
-					layout === 'accordion' && el( PanelRow, null,
-						el( ToggleControl, {
-							label:    el( Fragment, null, __( 'Lazy-load levels', 'drillnav-drilldown-navigation' ), el( ProBadge ) ),
-							help:     __( 'Load child levels on demand instead of server-side rendering the full tree.', 'drillnav-drilldown-navigation' ),
-							checked:  !! ( accordionLazy && isPro ),
-							onChange: ( val ) => setAttributes( { accordionLazy: val } ),
-							disabled: ! isPro,
 						} )
 					)
 				),
@@ -255,32 +179,13 @@
 						el( SelectControl, {
 							label:    __( 'Preset', 'drillnav-drilldown-navigation' ),
 							value:    stylePreset,
-							options:  [
+							options:  applyFilters( 'drillnav.blockPresetOptions', [
 								{ label: __( 'Default', 'drillnav-drilldown-navigation' ),       value: 'default'     },
 								{ label: __( 'Compact', 'drillnav-drilldown-navigation' ),       value: 'compact'     },
 								{ label: __( 'Comfortable', 'drillnav-drilldown-navigation' ),   value: 'comfortable' },
-								{ label: __( 'Cards (Pro)', 'drillnav-drilldown-navigation' ),   value: 'cards'       },
-							],
+							] ),
 							onChange: ( val ) => setAttributes( { stylePreset: val } ),
 						} )
-					),
-					stylePreset === 'cards' && ! isPro && el( Notice,
-						{
-							status:        'warning',
-							isDismissible: false,
-						},
-						el( 'span', null,
-							__( 'The Cards preset requires ', 'drillnav-drilldown-navigation' ),
-							el( 'strong', null, __( 'DrillNav Pro', 'drillnav-drilldown-navigation' ) ),
-							'. ',
-							el( 'a',
-								{
-									href:   ( typeof drillnavBlock !== 'undefined' && drillnavBlock.upgradeUrl ) ? drillnavBlock.upgradeUrl : '#',
-									target: '_blank',
-								},
-								__( 'Upgrade →', 'drillnav-drilldown-navigation' )
-							)
-						)
 					)
 				),
 
@@ -355,215 +260,23 @@
 							onChange: ( val ) => setAttributes( { mobileToggle: val } ),
 						} )
 					),
-					el( PanelRow, null,
-						el( ToggleControl, {
-							label:    el( Fragment, null, __( 'Search / Filter', 'drillnav-drilldown-navigation' ), el( ProBadge ) ),
-							help:     __( 'Show a live text filter above the navigation items (List and Horizontal layouts only).', 'drillnav-drilldown-navigation' ),
-							checked:  !! ( searchFilter && isPro ),
-							onChange: ( val ) => setAttributes( { searchFilter: val } ),
-							disabled: ! isPro,
-						} )
-					),
 				),
 
-				/* --- Customize (Pro) --- */
-				el( PanelBody,
-					{
-						title: el( Fragment, null,
-							__( 'Customize', 'drillnav-drilldown-navigation' ),
-							el( ProBadge )
-						),
-						initialOpen: false,
-					},
-					isPro
-						? el( Fragment, null,
-							el( PanelRow, null,
-								el( TextControl, {
-									label:       __( 'Font size', 'drillnav-drilldown-navigation' ),
-									value:       customFontSize,
-									onChange:    ( val ) => setAttributes( { customFontSize: val } ),
-									placeholder: '1rem',
-								} )
-							),
-							el( PanelRow, null,
-								el( TextControl, {
-									label:       __( 'Padding top/bottom', 'drillnav-drilldown-navigation' ),
-									value:       customPaddingY,
-									onChange:    ( val ) => setAttributes( { customPaddingY: val } ),
-									placeholder: '0.5rem',
-								} )
-							),
-							el( PanelRow, null,
-								el( TextControl, {
-									label:       __( 'Padding left/right', 'drillnav-drilldown-navigation' ),
-									value:       customPaddingX,
-									onChange:    ( val ) => setAttributes( { customPaddingX: val } ),
-									placeholder: '0.75rem',
-								} )
-							),
-							el( PanelRow, null,
-								el( TextControl, {
-									label:       __( 'Border radius', 'drillnav-drilldown-navigation' ),
-									value:       customBorderRadius,
-									onChange:    ( val ) => setAttributes( { customBorderRadius: val } ),
-									placeholder: '4px',
-								} )
-							),
-							el( PanelRow, null,
-								el( TextControl, {
-									label:       __( 'Transition speed', 'drillnav-drilldown-navigation' ),
-									value:       customTransitionSpeed,
-									onChange:    ( val ) => setAttributes( { customTransitionSpeed: val } ),
-									placeholder: '200ms',
-								} )
-							),
-							el( PanelRow, null,
-								el( TextControl, {
-									label:       __( 'Link colour', 'drillnav-drilldown-navigation' ),
-									value:       customColorLink,
-									onChange:    ( val ) => setAttributes( { customColorLink: val } ),
-									placeholder: 'inherit',
-								} )
-							),
-							el( PanelRow, null,
-								el( TextControl, {
-									label:       __( 'Current item background', 'drillnav-drilldown-navigation' ),
-									value:       customColorCurrentBg,
-									onChange:    ( val ) => setAttributes( { customColorCurrentBg: val } ),
-									placeholder: 'rgba(0,0,0,0.06)',
-								} )
-							),
-							el( PanelRow, null,
-								el( TextControl, {
-									label:       __( 'Hover background', 'drillnav-drilldown-navigation' ),
-									value:       customColorHover,
-									onChange:    ( val ) => setAttributes( { customColorHover: val } ),
-									placeholder: 'rgba(0,0,0,0.08)',
-								} )
-							),
-							el( PanelRow, null,
-								el( TextControl, {
-									label:       __( 'Arrow colour', 'drillnav-drilldown-navigation' ),
-									value:       customColorArrow,
-									onChange:    ( val ) => setAttributes( { customColorArrow: val } ),
-									placeholder: 'rgba(0,0,0,0.4)',
-								} )
-							)
-						  )
-						: el( Notice,
-							{
-								status:        'info',
-								isDismissible: false,
-							},
-							el( 'span', null,
-								__( 'Granular styling options are available in ', 'drillnav-drilldown-navigation' ),
-								el( 'strong', null, __( 'DrillNav Pro', 'drillnav-drilldown-navigation' ) ),
-								'. ',
-								el( 'a',
-									{
-										href:   ( typeof drillnavBlock !== 'undefined' && drillnavBlock.upgradeUrl ) ? drillnavBlock.upgradeUrl : '#',
-										target: '_blank',
-									},
-									__( 'Learn more →', 'drillnav-drilldown-navigation' )
-								)
-							)
-						  )
-				),
-
-				/* --- Navigation Source (Pro) --- */
-				el( PanelBody,
-					{
-						title: el( Fragment, null,
-							__( 'Navigation Source', 'drillnav-drilldown-navigation' ),
-							el( ProBadge )
-						),
-						initialOpen: false,
-					},
-					isPro
-						? el( Fragment, null,
-							el( PanelRow, null,
-								el( SelectControl, {
-									label:    __( 'Use WP menu as source', 'drillnav-drilldown-navigation' ),
-									help:     __( 'Replace the page hierarchy with a WordPress nav menu. Hybrid: WooCommerce product-category items gain sub-categories automatically.', 'drillnav-drilldown-navigation' ),
-									value:    String( menuId || 0 ),
-									options:  [
-										{ label: __( '— Page hierarchy (default) —', 'drillnav-drilldown-navigation' ), value: '0' },
-										...menus.map( ( m ) => ( { label: m.name, value: String( m.id ) } ) ),
-									],
-									onChange: ( val ) => setAttributes( { menuId: parseInt( val, 10 ) || 0 } ),
-								} )
-							),
-							el( PanelRow, null,
-								el( ToggleControl, {
-									label:    el( Fragment, null, __( 'AJAX content loading', 'drillnav-drilldown-navigation' ), el( ProBadge ) ),
-									help:     __( 'Replace page content on link click without a full page reload (SPA-style).', 'drillnav-drilldown-navigation' ),
-									checked:  !! ajaxContent,
-									onChange: ( val ) => setAttributes( { ajaxContent: val } ),
-								} )
-							),
-							ajaxContent && el( PanelRow, null,
-								el( TextControl, {
-									label:       __( 'Content selector', 'drillnav-drilldown-navigation' ),
-									help:        __( 'CSS selector for the element to replace (e.g. main, #content, .entry-content).', 'drillnav-drilldown-navigation' ),
-									value:       contentSelector || 'main',
-									onChange:    ( val ) => setAttributes( { contentSelector: val } ),
-									placeholder: 'main',
-								} )
-							)
+				/* --- Pro panels (DrillNav Pro adds its own controls here) --- */
+				applyFilters( 'drillnav.blockInspectorPanels', [
+					el( PanelBody,
+						{
+							key:         'drillnav-pro-info',
+							title:       __( 'More options', 'drillnav-drilldown-navigation' ),
+							initialOpen: false,
+						},
+						el( 'p', { style: { margin: 0 } },
+							__( 'Accordion layout, cards preset, search filter, granular styling, WordPress menus and WooCommerce categories as navigation source are available in ', 'drillnav-drilldown-navigation' ),
+							el( 'a', { href: upgradeUrl, target: '_blank', rel: 'noopener noreferrer' }, __( 'DrillNav Pro', 'drillnav-drilldown-navigation' ) ),
+							'.'
 						)
-						: el( Notice,
-							{
-								status:        'info',
-								isDismissible: false,
-							},
-							el( 'span', null,
-								__( 'Using a WP navigation menu as the data source requires ', 'drillnav-drilldown-navigation' ),
-								el( 'strong', null, __( 'DrillNav Pro', 'drillnav-drilldown-navigation' ) ),
-								'. ',
-								el( 'a',
-									{
-										href:   ( typeof drillnavBlock !== 'undefined' && drillnavBlock.upgradeUrl ) ? drillnavBlock.upgradeUrl : '#',
-										target: '_blank',
-									},
-									__( 'Learn more →', 'drillnav-drilldown-navigation' )
-								)
-							)
-						  )
-				),
-
-				/* --- WooCommerce (Pro) --- */
-				el( PanelBody,
-					{
-						title: el( Fragment, null,
-							__( 'WooCommerce', 'drillnav-drilldown-navigation' ),
-							el( ProBadge )
-						),
-						initialOpen: false,
-					},
-					isPro
-						? el( 'p',
-							{ style: { margin: '0', fontSize: '0.9em' } },
-							__( 'WooCommerce product category navigation is active. Configure it on the DrillNav settings page.', 'drillnav-drilldown-navigation' )
-						  )
-						: el( Notice,
-							{
-								status:        'info',
-								isDismissible: false,
-							},
-							el( 'span', null,
-								__( 'WooCommerce product category navigation is available in ', 'drillnav-drilldown-navigation' ),
-								el( 'strong', null, __( 'DrillNav Pro', 'drillnav-drilldown-navigation' ) ),
-								'. ',
-								el( 'a',
-									{
-										href:   ( typeof drillnavBlock !== 'undefined' && drillnavBlock.upgradeUrl ) ? drillnavBlock.upgradeUrl : '#',
-										target: '_blank',
-									},
-									__( 'Learn more →', 'drillnav-drilldown-navigation' )
-								)
-							)
-						  )
-				),
+					),
+				], { attributes, setAttributes } ),
 			);
 
 			// Server-side render preview.
@@ -627,15 +340,6 @@
 			description: __( 'Dark colour scheme – works on any background.', 'drillnav-drilldown-navigation' ),
 			icon:        'admin-appearance',
 			attributes:  { colorScheme: 'dark' },
-			scope:       [ 'inserter', 'transform' ],
-			isDefault:   false,
-		},
-		{
-			name:        'drillnav-accordion',
-			title:       __( 'DrillNav – Accordion (Pro)', 'drillnav-drilldown-navigation' ),
-			description: __( 'Full page tree with expandable levels. Requires DrillNav Pro.', 'drillnav-drilldown-navigation' ),
-			icon:        'menu-alt',
-			attributes:  { layout: 'accordion' },
 			scope:       [ 'inserter', 'transform' ],
 			isDefault:   false,
 		},

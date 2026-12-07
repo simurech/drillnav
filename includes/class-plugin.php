@@ -134,9 +134,11 @@ final class Plugin {
 		}
 
 		// WooCommerce Pro integration – file excluded from free build via @fs_premium_only.
-		if ( drillnav_fs()->can_use_premium_code__premium_only() && $this->is_woocommerce_active() ) {
-			$woo = new Integrations\Woocommerce( $this->navigator, $this->cache, $this->settings );
-			$woo->register( $this->loader );
+		if ( drillnav_fs()->can_use_premium_code__premium_only() ) {
+			if ( $this->is_woocommerce_active() ) {
+				$woo = new Integrations\Woocommerce( $this->navigator, $this->cache, $this->settings );
+				$woo->register( $this->loader );
+			}
 		}
 
 		// Page builder integrations (Free + Pro).
@@ -178,16 +180,31 @@ final class Plugin {
 		if ( $this->settings->get( 'load_a11y_css' ) ) {
 			wp_enqueue_style( 'drillnav-a11y' );
 		}
-		if ( self::is_pro() ) {
-			wp_enqueue_style( 'dashicons' ); // Per-item icon support (Pro).
-		}
-		wp_enqueue_script( 'drillnav-frontend' );
+		self::enqueue_frontend_script();
 
 		$instance = 'drillnav-' . uniqid();
 
 		ob_start();
 		include DRILLNAV_PLUGIN_DIR . 'includes/views/navigation.php';
 		return ob_get_clean() ?: '';
+	}
+
+	/**
+	 * Enqueues the frontend script (and, in DrillNav Pro, its extensions).
+	 * Styles are enqueued by the callers according to the plugin settings.
+	 */
+	public static function enqueue_frontend_script(): void {
+		if ( drillnav_fs()->is__premium_only() ) {
+			if ( self::is_pro() ) {
+				wp_enqueue_style( 'dashicons' ); // Per-item icon support.
+				if ( wp_style_is( 'drillnav-frontend', 'registered' ) ) {
+					wp_enqueue_style( 'drillnav-frontend-pro' );
+				}
+				// Registers its extension before the core script initialises.
+				wp_enqueue_script( 'drillnav-frontend-pro' );
+			}
+		}
+		wp_enqueue_script( 'drillnav-frontend' );
 	}
 
 	/**
@@ -200,7 +217,10 @@ final class Plugin {
 	public static function is_pro(): bool {
 		static $is_pro = null;
 		if ( null === $is_pro ) {
-			$is_pro = function_exists( 'drillnav_fs' ) && drillnav_fs()->can_use_premium_code__premium_only();
+			$is_pro = false;
+			if ( drillnav_fs()->can_use_premium_code__premium_only() ) {
+				$is_pro = true;
+			}
 		}
 		return $is_pro;
 	}
