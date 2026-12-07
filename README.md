@@ -1,19 +1,47 @@
 <p align="center">
-  <img src="assets/wp-org/icon-256x256.png" alt="DrillNav" width="128">
+  <img src="assets/wp-org/banner-1544x500.png" alt="DrillNav" width="100%">
 </p>
 
-# DrillNav – Smart Contextual Navigation for Deeply Nested Sites
+<h1 align="center">DrillNav – Smart Contextual Navigation for Deeply Nested Sites</h1>
 
-[![Stable Tag](https://img.shields.io/badge/stable-1.9.0-blue.svg)](https://github.com/simurech/drillnav/releases)
-[![WordPress](https://img.shields.io/badge/WordPress-6.3%2B-21759b.svg)](https://wordpress.org/)
-[![PHP](https://img.shields.io/badge/PHP-8.3%2B-8892be.svg)](https://php.net/)
-[![Lizenz](https://img.shields.io/badge/Lizenz-GPL--2.0--or--later-green.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
+<p align="center">
+  <strong>Kontextuelle Drill-Down-Navigation, die sich an die aktuelle Seite anpasst – ideal für tief verschachtelte WordPress-Seitenstrukturen.</strong>
+</p>
 
-> Kontextuelle Drill-Down-Navigation, die sich an die aktuelle Seite anpasst — ideal für tief verschachtelte WordPress-Seitenstrukturen. Ohne Konfigurationsaufwand.
+<p align="center">
+  <a href="https://github.com/simurech/drillnav/releases"><img src="https://img.shields.io/badge/stable-1.9.0-blue.svg" alt="Stable Tag"></a>
+  <a href="https://wordpress.org/"><img src="https://img.shields.io/badge/WordPress-6.3%2B-21759b.svg" alt="WordPress 6.3+"></a>
+  <a href="https://php.net/"><img src="https://img.shields.io/badge/PHP-8.3%2B-8892be.svg" alt="PHP 8.3+"></a>
+  <a href="https://www.gnu.org/licenses/gpl-2.0.html"><img src="https://img.shields.io/badge/Lizenz-GPL--2.0--or--later-green.svg" alt="Lizenz GPL-2.0-or-later"></a>
+</p>
 
-**→ Plugin auf WordPress.org (in Vorbereitung)** — vollständige Beschreibung, Screenshots, FAQ und Installationsanleitung.
+<p align="center">
+  <a href="https://github.com/simurech/drillnav/releases/latest">Download</a> ·
+  <a href="#funktionen">Funktionen</a> ·
+  <a href="#verwendung">Verwendung</a> ·
+  <a href="#entwickler-hooks">Entwickler-Hooks</a> ·
+  <a href="https://pulacha-labs.ch/">Pulacha Labs</a>
+</p>
 
 ---
+
+> [!NOTE]
+> Die Einreichung bei WordPress.org folgt. Bis dahin gibt es das ZIP unter [Releases](https://github.com/simurech/drillnav/releases/latest).
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="33%"><img src="assets/wp-org/screenshot-1.png" alt="Kontextuelle Sidebar-Navigation"></td>
+    <td width="33%"><img src="assets/wp-org/screenshot-3.png" alt="Layouts und Stile"></td>
+    <td width="33%"><img src="assets/wp-org/screenshot-6.png" alt="Einstellungen mit Live-Vorschau"></td>
+  </tr>
+  <tr>
+    <td><sub>Kontextuelle Navigation auf einer tief verschachtelten Seite – nur die aktuelle Ebene, mit Zurück-Link</sub></td>
+    <td><sub>Layouts und Stile: List, Horizontal, dunkles Farbschema und Cards (Pro)</sub></td>
+    <td><sub>Einstellungsseite mit Live-Vorschau</sub></td>
+  </tr>
+</table>
 
 ## Was das Plugin macht
 
@@ -25,8 +53,6 @@ Die Standard-WordPress-Navigation zeigt alle Seiten auf einmal — bei Websites 
 
 Keine manuelle Konfiguration nötig. Block platzieren, Shortcode einfügen oder Widget hinzufügen — DrillNav erkennt die Hierarchie automatisch.
 
----
-
 ## Funktionen
 
 | Funktion | Free | Pro |
@@ -36,7 +62,7 @@ Keine manuelle Konfiguration nötig. Block platzieren, Shortcode einfügen oder 
 | Shortcode `[drillnav]` + Sidebar-Widget | ✓ | ✓ |
 | List-Layout | ✓ | ✓ |
 | Horizontal-Layout | ✓ | ✓ |
-| Block-Variationen (5 vorgefertigte Presets) | ✓ | ✓ |
+| Block-Variationen (4 vorgefertigte Presets, Pro zusätzlich Accordion) | ✓ | ✓ |
 | Style-Presets: Default, Compact, Comfortable | ✓ | ✓ |
 | Farbschemata: Default, Light, Dark, Auto (OS) | ✓ | ✓ |
 | Mobiler Hamburger-Toggle (Side-Drawer) | ✓ | ✓ |
@@ -73,8 +99,6 @@ Keine manuelle Konfiguration nötig. Block platzieren, Shortcode einfügen oder 
 | Analytics & Event-Tracking (GTM / DataLayer) | — | ✓ |
 | Off-Canvas-Drawer: Blur, Logo, Top-Slide | — | ✓ |
 
----
-
 ## Systemanforderungen
 
 | Komponente | Minimum | Empfohlen |
@@ -83,30 +107,26 @@ Keine manuelle Konfiguration nötig. Block platzieren, Shortcode einfügen oder 
 | PHP | 8.3 | Aktuellste Version |
 | WooCommerce (nur Pro) | 8.0 | Aktuellste Version |
 
----
-
 ## Installation
 
-**Über WordPress.org (empfohlen):**
-1. Im WordPress-Dashboard zu **Plugins → Installieren** navigieren.
-2. Nach **DrillNav** suchen und installieren.
-
-**Manuelle Installation via GitHub:**
 1. Die neueste Release-`.zip` von der [Releases-Seite](https://github.com/simurech/drillnav/releases) herunterladen.
-2. In WordPress zu **Plugins → Installieren → Plugin hochladen** navigieren.
+2. In WordPress zu **Plugins → Installieren → Plugin hochladen** navigieren und das Plugin aktivieren.
+
+Nach der Freigabe auf WordPress.org lässt es sich direkt über **Plugins → Installieren** finden.
+
+> [!NOTE]
+> Das GitHub-Release enthält den vollständigen Code der Pro-Version. Pro-Funktionen lassen sich 7 Tage im Trial testen; ohne Trial oder Lizenz verhält sich die Installation wie die kostenlose Version.
 
 **Nach der Aktivierung:**
 1. Den **DrillNav-Block** im Editor einfügen, `[drillnav]` auf einer Seite platzieren oder das Widget in eine Sidebar ziehen.
 2. Eine beliebige Seite der Hierarchie besuchen — die Navigation passt sich automatisch an.
 3. Globale Standardwerte unter **Einstellungen → DrillNav** konfigurieren.
 
----
-
 ## Verwendung
 
 ### Block (empfohlen)
 
-Im Block-Inserter nach **DrillNav** suchen. Über das Inspector-Panel lässt sich jede Instanz einzeln konfigurieren. Fünf Block-Variationen sind enthalten:
+Im Block-Inserter nach **DrillNav** suchen. Über das Inspector-Panel lässt sich jede Instanz einzeln konfigurieren. Vier Block-Variationen sind enthalten, mit Pro eine fünfte:
 
 | Variation | Layout | Beschreibung |
 |---|---|---|
@@ -153,8 +173,6 @@ Beispiel:
 
 Unter **Design → Widgets** das Widget **DrillNav – Contextual Navigation** zu einer Sidebar hinzufügen.
 
----
-
 ## Layouts
 
 ### List (Free)
@@ -165,8 +183,6 @@ Elemente in einer Zeile angeordnet. Eignet sich gut für Header und Sticky-Bars.
 
 ### Accordion (Pro)
 Der vollständige Seitenbaum wird serverseitig gerendert, mit JS-gestütztem Ein-/Ausklappen. Bei aktiviertem Lazy-Loading (Pro) werden tiefere Ebenen erst beim Ausklappen per REST nachgeladen.
-
----
 
 ## Entwickler-Hooks
 
@@ -208,8 +224,6 @@ add_filter( 'drillnav_cache_duration', function( $seconds ) {
 
 **REST API:** `GET /wp-json/drillnav/v1/children?post_id=123&post_type=page`
 
----
-
 ## CSS Custom Properties
 
 Jeden Wert im Theme-Stylesheet überschreiben:
@@ -234,8 +248,6 @@ Jeden Wert im Theme-Stylesheet überschreiben:
 
 Pro-Nutzer können alle neun Eigenschaften global unter **Einstellungen → DrillNav → Appearance & Styling** oder pro Block-Instanz im Inspector-Panel setzen.
 
----
-
 ## Mehrsprachigkeit
 
 DrillNav funktioniert von Haus aus mit **WPML** und **Polylang** (seit v1.1.0):
@@ -244,8 +256,6 @@ DrillNav funktioniert von Haus aus mit **WPML** und **Polylang** (seit v1.1.0):
 - Cache-Keys sind sprachbewusst (jede Sprache wird unabhängig gecacht)
 - Eigene Labels (Home, Nav, Blog) registrieren sich bei der String-Translation-Oberfläche des Mehrsprachigkeits-Plugins
 - Drei Filter-Hooks für eigene Integrationen: `drillnav_language`, `drillnav_translate_post_id`, `drillnav_translate_string`
-
----
 
 ## RTL-Unterstützung
 
@@ -258,10 +268,8 @@ Vollständige Rechts-nach-links-Layout-Unterstützung (seit v1.4.0):
 
 Keine JavaScript-Änderungen nötig — RTL wird vollständig per CSS gehandhabt.
 
----
-
 ## Lizenz
 
 **DrillNav** steht unter der [GNU General Public License v2.0 oder später](https://www.gnu.org/licenses/gpl-2.0.html).
 
-**Autor:** Pulacha Labs — [@simurech](https://github.com/simurech)
+Entwickelt von [Pulacha Labs](https://pulacha-labs.ch/) · [@simurech](https://github.com/simurech)
