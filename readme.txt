@@ -4,7 +4,7 @@ Tags:              navigation, contextual navigation, drilldown, page hierarchy,
 Requires at least: 6.3
 Tested up to:      7.2
 Requires PHP:      8.3
-Stable tag:        1.8.2
+Stable tag:        1.8.3
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -251,6 +251,9 @@ Yes. Each DrillNav block, shortcode, or widget instance is fully independent.
 
 == Changelog ==
 
+= 1.8.3 =
+* Changed: Tested with WordPress 7.2.
+
 = 1.8.2 =
 * Fix: Accordion sub-levels no longer show list bullets in themes without a CSS reset
 * Fix: Mobile drawer text stays readable when the navigation is placed in a dark header
@@ -431,6 +434,9 @@ Yes. Each DrillNav block, shortcode, or widget instance is fully independent.
 * WordPress Coding Standards compliant
 
 == Upgrade Notice ==
+
+= 1.8.3 =
+Compatibility with WordPress 7.2 confirmed. No functional changes.
 
 = 1.8.2 =
 Display fixes for the accordion layout and the mobile drawer.
