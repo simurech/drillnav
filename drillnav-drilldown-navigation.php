@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       DrillNav – Smart Contextual Navigation for Deeply Nested Sites
- * Plugin URI:        https://pulacha-labs.ch/plugins/drillnav/
+ * Plugin URI:        https://pulacha-labs.ch/en/plugins/drillnav/
  * Description:       Contextual drill-down navigation that adapts to the current page. Perfect for deeply nested WordPress site hierarchies. WooCommerce category navigation available in DrillNav Pro.
  * Version:           1.9.0
  * Requires at least: 6.3
  * Requires PHP:      8.3
  * Author:            Pulacha Labs
- * Author URI:        https://pulacha-labs.ch/
+ * Author URI:        https://pulacha-labs.ch/en/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       drillnav-drilldown-navigation

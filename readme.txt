@@ -25,7 +25,7 @@ No configuration required. Place the block, add the shortcode, or drop in the wi
 = Key Features =
 
 * **Zero configuration** – works out of the box, adapts to any page hierarchy
-* **Gutenberg block** with live editor preview and five ready-made block variations in the inserter
+* **Gutenberg block** with live editor preview and four ready-made block variations in the inserter (five with Pro, which adds Accordion)
 * **Shortcode** `[drillnav]` and **sidebar widget** for classic themes
 * **Native page builder widgets** – dedicated modules for Elementor, Beaver Builder, and Divi
 * **Unlimited depth** – works with any number of hierarchy levels
