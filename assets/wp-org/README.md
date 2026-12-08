@@ -24,7 +24,7 @@ Unterordner bleiben aussen vor. Im Plugin-ZIP ist `assets/wp-org/` komplett ausg
 
 ## Neu erzeugen
 
-Icon/Banner aus den SVG-Quellen (Markenfarben Lime `#e3f97a` + Anthrazit `#1d2327`):
+Icon/Banner aus den SVG-Quellen (Markenfarben Lime `#e3f97a` + Anthrazit `#1d2327`; das Icon folgt dem gemeinsamen Pulacha-Labs-Rahmen, siehe `docs/plugin-icons.md` im Website-Repo pulacha-labs.ch):
 
 ```bash
 rsvg-convert -w 256 -h 256 icon.svg -o icon-256x256.png
