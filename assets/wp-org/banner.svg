@@ -11,12 +11,40 @@
   <rect width="1544" height="500" fill="url(#bg)"/>
   <circle cx="1400" cy="-40" r="260" fill="#e3f97a" opacity="0.06"/>
   <circle cx="80" cy="520" r="220" fill="#e3f97a" opacity="0.05"/>
+  <!-- Linker Block: gemeinsamer Aufbau aller Pulacha-Labs-Banner (siehe pulacha-labs.ch docs/plugin-icons.md) -->
+  <svg x="88" y="70" width="92" height="92" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="ic-drillnav-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4f68d"/><stop offset="1" stop-color="#9fd13a"/></linearGradient>
+<clipPath id="ic-drillnav-inner"><rect x="12" y="12" width="232" height="232" rx="44"/></clipPath>
+<clipPath id="ic-drillnav-outer"><rect x="8" y="8" width="240" height="240" rx="48"/></clipPath>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="48" fill="#0d0f0d"/>
+<g clip-path="url(#ic-drillnav-inner)"><rect width="256" height="256" fill="url(#ic-drillnav-bg)"/>
+<g transform="translate(122.00 126.00) scale(0.8367) translate(-128.00 -131.00)">
+  <rect x="30" y="34" width="150" height="172" rx="14" fill="#1d2327" opacity="0.18"/>
+  <rect x="62" y="56" width="164" height="172" rx="14" fill="#1d2327"/>
+  <path d="M94 86 l-10 10 l10 10" fill="none" stroke="#e3f97a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="106" y="91" width="70" height="10" rx="5" fill="#e3f97a"/>
+  <line x1="80" y1="122" x2="208" y2="122" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2"/>
+  <rect x="80" y="140" width="86" height="10" rx="5" fill="#ffffff" opacity="0.85"/>
+  <path d="M196 137 l8 8 l-8 8" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="164" width="140" height="26" rx="7" fill="#e3f97a"/>
+  <rect x="84" y="172" width="72" height="10" rx="5" fill="#1d2327"/>
+  <path d="M196 169 l8 8 l-8 8" fill="none" stroke="#1d2327" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="80" y="204" width="98" height="10" rx="5" fill="#ffffff" opacity="0.85"/></g></g>
+<path clip-path="url(#ic-drillnav-outer)" d="M184 8A64 64 0 0 0 248 72V8Z" fill="#0d0f0d"/>
+<rect x="8" y="8" width="240" height="240" rx="48" fill="none" stroke="#0d0f0d" stroke-width="8"/>
+<path fill="#e7f0e5" fill-rule="evenodd" transform="translate(219.86 38.14) scale(1.3920) translate(4.42 8.14)" d="M-14.368,-6.773L-15.948,-17.851L-9.723,-16.935L-9.723,-16.937L-9.296,-16.873C-9.296,-16.873 -9.698,-18.379 -9.784,-18.733C-9.941,-19.378 -9.1,-19.598 -8.8,-18.676C-8.499,-17.754 -8.149,-16.702 -8.148,-16.698L-1.438,-15.683L7.109,3.006L-13.51,-1.071L-14.368,-6.773ZM-14.723,-16.653L-14.377,-14.648L-8.378,-13.695L-8.998,-15.772L-14.723,-16.653ZM-4.608,-5.714L-3.893,-3.511L3.387,-2.178L2.391,-4.473L-4.608,-5.714ZM-3.505,-2.311L-2.778,-0.069L4.939,1.416L3.927,-0.926L-3.505,-2.311ZM-2.079,-14.702L-7.803,-15.581L-7.127,-13.489L-1.13,-12.541L-2.079,-14.702ZM1.857,-5.7L0.877,-7.952L-5.693,-9.06L-4.991,-6.893L1.857,-5.7ZM-13.057,-7.23L-12.683,-5.143L-5.395,-3.787L-6.051,-5.971L-13.057,-7.23ZM-14.198,-13.573L-13.843,-11.539L-7.418,-10.464L-8.048,-12.58L-14.198,-13.573ZM0.352,-9.155L-0.613,-11.363L-6.758,-12.35L-6.069,-10.22L0.352,-9.155ZM-12.094,-1.893L-4.368,-0.378L-5.037,-2.599L-12.478,-4.009L-12.094,-1.893ZM-13.699,-10.467L-13.335,-8.407L-6.481,-7.2L-7.125,-9.348L-13.699,-10.467Z"/>
 
-  <text x="96" y="205" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="80" font-weight="700" fill="#ffffff">DrillNav</text>
-  <text x="96" y="268" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="38" font-weight="400" fill="#e3f97a">Smart contextual navigation</text>
-  <text x="96" y="346" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#ffffff" opacity="0.85">Shows only what matters on the current page —</text>
-  <text x="96" y="384" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" fill="#ffffff" opacity="0.85">perfect for deeply nested page hierarchies.</text>
-
+</svg>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <text x="196" y="129" font-size="28" font-weight="700" letter-spacing="3" fill="#e3f97a">FOR WORDPRESS</text>
+    <text x="94" y="268" font-size="108" font-weight="700" fill="#ffffff">DrillNav</text>
+    <text x="98" y="334" font-size="38" fill="#e3f97a">Smart contextual navigation</text>
+    <text x="98" y="388" font-size="28" fill="rgba(255,255,255,0.85)">Shows only what matters on the current page —</text>
+    <text x="98" y="426" font-size="28" fill="rgba(255,255,255,0.85)">perfect for deeply nested page hierarchies.</text>
+  </g>
+  <!-- Illustration -->
   <!-- Hintere Ebene -->
   <g opacity="0.35">
     <rect x="940" y="96" width="400" height="330" rx="14" fill="#ffffff"/>
@@ -43,4 +71,5 @@
     <text x="1054" y="394">Workshops</text>
     <text x="1396" y="394" text-anchor="end" font-size="36" fill="#50575e">›</text>
   </g>
+
 </svg>
