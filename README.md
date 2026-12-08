@@ -5,136 +5,138 @@
 <h1 align="center">DrillNav – Smart Contextual Navigation for Deeply Nested Sites</h1>
 
 <p align="center">
-  <strong>Kontextuelle Drill-Down-Navigation, die sich an die aktuelle Seite anpasst – ideal für tief verschachtelte WordPress-Seitenstrukturen.</strong>
+  <strong>Contextual drill-down navigation that adapts to the current page – built for deeply nested WordPress page structures.</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/simurech/drillnav/releases"><img src="https://img.shields.io/badge/stable-1.9.0-blue.svg" alt="Stable Tag"></a>
   <a href="https://wordpress.org/"><img src="https://img.shields.io/badge/WordPress-6.3%2B-21759b.svg" alt="WordPress 6.3+"></a>
   <a href="https://php.net/"><img src="https://img.shields.io/badge/PHP-8.3%2B-8892be.svg" alt="PHP 8.3+"></a>
-  <a href="https://www.gnu.org/licenses/gpl-2.0.html"><img src="https://img.shields.io/badge/Lizenz-GPL--2.0--or--later-green.svg" alt="Lizenz GPL-2.0-or-later"></a>
+  <a href="https://www.gnu.org/licenses/gpl-2.0.html"><img src="https://img.shields.io/badge/License-GPL--2.0--or--later-green.svg" alt="License GPL-2.0-or-later"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/simurech/drillnav/releases/latest">Download</a> ·
-  <a href="#funktionen">Funktionen</a> ·
-  <a href="#verwendung">Verwendung</a> ·
-  <a href="#entwickler-hooks">Entwickler-Hooks</a> ·
-  <a href="https://pulacha-labs.ch/">Pulacha Labs</a>
+  <a href="#features">Features</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#developer-hooks">Developer hooks</a> ·
+  <a href="https://pulacha-labs.ch/en/plugins/drillnav/">Plugin page</a>
 </p>
 
 ---
 
 > [!NOTE]
-> Die Einreichung bei WordPress.org folgt. Bis dahin gibt es das ZIP unter [Releases](https://github.com/simurech/drillnav/releases/latest).
+> The WordPress.org submission is on its way. Until then, download the ZIP from [Releases](https://github.com/simurech/drillnav/releases/latest).
+
+Plugin page with features, screenshots and FAQ: **[pulacha-labs.ch](https://pulacha-labs.ch/en/plugins/drillnav/)** (also [in German](https://pulacha-labs.ch/plugins/drillnav/)).
 
 ## Screenshots
 
 <table>
   <tr>
-    <td width="33%"><img src="assets/wp-org/screenshot-1.png" alt="Kontextuelle Sidebar-Navigation"></td>
-    <td width="33%"><img src="assets/wp-org/screenshot-3.png" alt="Layouts und Stile"></td>
-    <td width="33%"><img src="assets/wp-org/screenshot-6.png" alt="Einstellungen mit Live-Vorschau"></td>
+    <td width="33%"><img src="assets/wp-org/screenshot-1.png" alt="Contextual sidebar navigation"></td>
+    <td width="33%"><img src="assets/wp-org/screenshot-3.png" alt="Layouts and styles"></td>
+    <td width="33%"><img src="assets/wp-org/screenshot-6.png" alt="Settings with live preview"></td>
   </tr>
   <tr>
-    <td><sub>Kontextuelle Navigation auf einer tief verschachtelten Seite – nur die aktuelle Ebene, mit Zurück-Link</sub></td>
-    <td><sub>Layouts und Stile: List, Horizontal, dunkles Farbschema und Cards (Pro)</sub></td>
-    <td><sub>Einstellungsseite mit Live-Vorschau</sub></td>
+    <td><sub>Contextual navigation on a deeply nested page – only the current level, with a back link</sub></td>
+    <td><sub>Layouts and styles: List, Horizontal, dark colour scheme and Cards (Pro)</sub></td>
+    <td><sub>Settings page with live preview</sub></td>
   </tr>
 </table>
 
-## Was das Plugin macht
+## What the plugin does
 
-Die Standard-WordPress-Navigation zeigt alle Seiten auf einmal — bei Websites mit hunderten verschachtelten Seiten unübersichtlich. DrillNav zeigt nur, was **gerade relevant** ist:
+The default WordPress navigation shows every page at once — hard to use on sites with hundreds of nested pages. DrillNav only shows what is **relevant right now**:
 
-- **Ancestor-Pfad** — Breadcrumb-artige Rückwärtsnavigation
-- **Aktuelle Ebene** — Geschwister der aktiven Seite
-- **Drill-Down** — Klick öffnet Unterseiten, per REST API lazy geladen
+- **Ancestor path** — breadcrumb-style navigation back up
+- **Current level** — the siblings of the active page
+- **Drill-down** — a click opens the child pages, lazy-loaded via the REST API
 
-Keine manuelle Konfiguration nötig. Block platzieren, Shortcode einfügen oder Widget hinzufügen — DrillNav erkennt die Hierarchie automatisch.
+No manual configuration needed. Place the block, add the shortcode or the widget — DrillNav detects the hierarchy automatically.
 
-## Funktionen
+## Features
 
-| Funktion | Free | Pro |
+| Feature | Free | Pro |
 |---|:---:|:---:|
-| Kontextuelle Drill-Down-Navigation | ✓ | ✓ |
-| Gutenberg-Block mit Live-Vorschau | ✓ | ✓ |
-| Shortcode `[drillnav]` + Sidebar-Widget | ✓ | ✓ |
-| List-Layout | ✓ | ✓ |
-| Horizontal-Layout | ✓ | ✓ |
-| Block-Variationen (4 vorgefertigte Presets, Pro zusätzlich Accordion) | ✓ | ✓ |
-| Style-Presets: Default, Compact, Comfortable | ✓ | ✓ |
-| Farbschemata: Default, Light, Dark, Auto (OS) | ✓ | ✓ |
-| Mobiler Hamburger-Toggle (Side-Drawer) | ✓ | ✓ |
-| RTL-Unterstützung | ✓ | ✓ |
-| WPML- & Polylang-Kompatibilität | ✓ | ✓ |
-| Hover-Preloading (sofortiger Drill-Down) | ✓ | ✓ |
-| Live-Vorschau der Einstellungen | ✓ | ✓ |
-| Admin-Einstellungen in 7 organisierten Tabs | ✓ | ✓ |
-| Native Page-Builder-Widgets (Elementor, Beaver Builder, Divi) | ✓ | ✓ |
-| WCAG 2.1 AA barrierefrei | ✓ | ✓ |
-| Bereichsnavigation (Start ab Seite oder automatisch ab Hauptbereich) | ✓ | ✓ |
-| Seiten ausblenden (Checkbox im Editor oder ID-Liste) | ✓ | ✓ |
-| Optionale Überschrift über der Navigation | ✓ | ✓ |
-| Beitragszähler in der Blog-Kategorie-Navigation | ✓ | ✓ |
-| Accordion-Layout (voller Baum, ein-/ausklappbar) | — | ✓ |
-| Lazy-Loading-Accordion (tiefere Ebenen via REST) | — | ✓ |
-| Style-Preset „Cards" | — | ✓ |
-| Granulare CSS-Overrides (9 Custom Properties) | — | ✓ |
-| Suche/Filter innerhalb der Navigation | — | ✓ |
-| Mindestanzahl Einträge für Suchfilter | — | ✓ |
-| Pfeil-Icon-Auswahl (8 Optionen) | — | ✓ |
-| Zurück-Button-Icon-Auswahl (7 Optionen) | — | ✓ |
-| Konfigurierbarer mobiler Breakpoint | — | ✓ |
-| Vollbild-Menü-Overlay | — | ✓ |
-| WP-Menü als Navigationsquelle | — | ✓ |
-| Hybrid-Menüs (WP-Menü + WooCommerce-Unterkategorien) | — | ✓ |
-| Allgemeine hierarchische Taxonomie-Navigation | — | ✓ |
-| AJAX-Content-Loading (SPA-artig, History API) | — | ✓ |
-| WooCommerce-Produktkategorie-Navigation | — | ✓ |
-| Attribut-basierte Produktfilterung | — | ✓ |
-| Icon-Support (Dashicons, SVG, Emoji) | — | ✓ |
-| Highlight-/Featured-Badges | — | ✓ |
-| Eigener Navigationstitel pro Seite | — | ✓ |
-| Analytics & Event-Tracking (GTM / DataLayer) | — | ✓ |
-| Off-Canvas-Drawer: Blur, Logo, Top-Slide | — | ✓ |
+| Contextual drill-down navigation | ✓ | ✓ |
+| Gutenberg block with live preview | ✓ | ✓ |
+| Shortcode `[drillnav]` + sidebar widget | ✓ | ✓ |
+| List layout | ✓ | ✓ |
+| Horizontal layout | ✓ | ✓ |
+| Block variations (4 ready-made presets, plus Accordion in Pro) | ✓ | ✓ |
+| Style presets: Default, Compact, Comfortable | ✓ | ✓ |
+| Colour schemes: Default, Light, Dark, Auto (OS) | ✓ | ✓ |
+| Mobile hamburger toggle (side drawer) | ✓ | ✓ |
+| RTL support | ✓ | ✓ |
+| WPML & Polylang compatibility | ✓ | ✓ |
+| Hover preloading (instant drill-down) | ✓ | ✓ |
+| Live preview of the settings | ✓ | ✓ |
+| Admin settings in 7 organised tabs | ✓ | ✓ |
+| Native page builder widgets (Elementor, Beaver Builder, Divi) | ✓ | ✓ |
+| WCAG 2.1 AA accessible | ✓ | ✓ |
+| Section navigation (start from a page or automatically from the main section) | ✓ | ✓ |
+| Hide pages (checkbox in the editor or list of IDs) | ✓ | ✓ |
+| Optional heading above the navigation | ✓ | ✓ |
+| Post counts in the blog category navigation | ✓ | ✓ |
+| Accordion layout (full tree, expandable) | — | ✓ |
+| Lazy-loading accordion (deeper levels via REST) | — | ✓ |
+| "Cards" style preset | — | ✓ |
+| Granular CSS overrides (9 custom properties) | — | ✓ |
+| Search/filter within the navigation | — | ✓ |
+| Minimum number of items for the search filter | — | ✓ |
+| Arrow icon choice (8 options) | — | ✓ |
+| Back button icon choice (7 options) | — | ✓ |
+| Configurable mobile breakpoint | — | ✓ |
+| Fullscreen menu overlay | — | ✓ |
+| WP menu as navigation source | — | ✓ |
+| Hybrid menus (WP menu + WooCommerce subcategories) | — | ✓ |
+| Navigation for any hierarchical taxonomy | — | ✓ |
+| AJAX content loading (SPA-like, History API) | — | ✓ |
+| WooCommerce product category navigation | — | ✓ |
+| Attribute-based product filtering | — | ✓ |
+| Icon support (Dashicons, SVG, emoji) | — | ✓ |
+| Highlight/featured badges | — | ✓ |
+| Custom navigation title per page | — | ✓ |
+| Analytics & event tracking (GTM / DataLayer) | — | ✓ |
+| Off-canvas drawer: blur, logo, top slide | — | ✓ |
 
-## Systemanforderungen
+## Requirements
 
-| Komponente | Minimum | Empfohlen |
+| Component | Minimum | Recommended |
 |---|---|---|
-| WordPress | 6.3 | Aktuellste Version |
-| PHP | 8.3 | Aktuellste Version |
-| WooCommerce (nur Pro) | 8.0 | Aktuellste Version |
+| WordPress | 6.3 | Latest version |
+| PHP | 8.3 | Latest version |
+| WooCommerce (Pro only) | 8.0 | Latest version |
 
 ## Installation
 
-1. Die neueste Release-`.zip` von der [Releases-Seite](https://github.com/simurech/drillnav/releases) herunterladen.
-2. In WordPress zu **Plugins → Installieren → Plugin hochladen** navigieren und das Plugin aktivieren.
+1. Download the latest release `.zip` from the [releases page](https://github.com/simurech/drillnav/releases).
+2. In WordPress, go to **Plugins → Add New → Upload Plugin** and activate the plugin.
 
-Nach der Freigabe auf WordPress.org lässt es sich direkt über **Plugins → Installieren** finden.
+Once it is approved on WordPress.org, you will find it directly under **Plugins → Add New**.
 
 > [!NOTE]
-> Das GitHub-Release enthält den vollständigen Code der Pro-Version. Pro-Funktionen lassen sich 7 Tage im Trial testen; ohne Trial oder Lizenz verhält sich die Installation wie die kostenlose Version.
+> The GitHub release contains the complete code of the Pro version. Pro features can be tested in a 7-day trial; without a trial or license, the installation behaves like the free version.
 
-**Nach der Aktivierung:**
-1. Den **DrillNav-Block** im Editor einfügen, `[drillnav]` auf einer Seite platzieren oder das Widget in eine Sidebar ziehen.
-2. Eine beliebige Seite der Hierarchie besuchen — die Navigation passt sich automatisch an.
-3. Globale Standardwerte unter **Einstellungen → DrillNav** konfigurieren.
+**After activation:**
+1. Insert the **DrillNav block** in the editor, place `[drillnav]` on a page or drag the widget into a sidebar.
+2. Visit any page in the hierarchy — the navigation adapts automatically.
+3. Configure global defaults under **Settings → DrillNav**.
 
-## Verwendung
+## Usage
 
-### Block (empfohlen)
+### Block (recommended)
 
-Im Block-Inserter nach **DrillNav** suchen. Über das Inspector-Panel lässt sich jede Instanz einzeln konfigurieren. Vier Block-Variationen sind enthalten, mit Pro eine fünfte:
+Search for **DrillNav** in the block inserter. Each instance can be configured individually in the inspector panel. Four block variations are included, with Pro a fifth one:
 
-| Variation | Layout | Beschreibung |
+| Variation | Layout | Description |
 |---|---|---|
-| DrillNav (Standard) | List | Standard-Kontextnavigation |
-| Horizontal Navigation | Horizontal | Elemente in einer horizontalen Zeile |
-| Compact List | List | Reduziertes Padding für schmale Sidebars |
-| Dark Navigation | List | Dunkles Farbschema |
-| DrillNav – Accordion (Pro) | Accordion | Vollständiger Seitenbaum, ausklappbar |
+| DrillNav (default) | List | Standard contextual navigation |
+| Horizontal Navigation | Horizontal | Items in a horizontal row |
+| Compact List | List | Reduced padding for narrow sidebars |
+| Dark Navigation | List | Dark colour scheme |
+| DrillNav – Accordion (Pro) | Accordion | Full page tree, expandable |
 
 ### Shortcode
 
@@ -142,67 +144,67 @@ Im Block-Inserter nach **DrillNav** suchen. Über das Inspector-Panel lässt sic
 [drillnav]
 ```
 
-Alle Attribute sind optional und überschreiben die globalen Einstellungen für diese Instanz:
+All attributes are optional and override the global settings for this instance:
 
-| Attribut | Standard | Beschreibung |
+| Attribute | Default | Description |
 |---|---|---|
-| `depth` | `0` | Maximale Hierarchietiefe (0 = unbegrenzt) |
-| `show_home` | `yes` | Home-Link als ersten Rückwärtsnavigations-Schritt anzeigen |
-| `home_label` | Website-Name | Eigenes Label für den Home-Link |
-| `post_type` | `page` | Hierarchischer Post-Type für die Navigation |
-| `title` | — | Überschrift über der Navigation |
-| `root` | — | Startseite: Seiten-ID, `auto` (aktueller Hauptbereich) oder `all` (ganze Hierarchie) |
-| `exclude` | — | Komma-getrennte Seiten-IDs, die (inkl. Unterseiten) ausgeblendet werden |
+| `depth` | `0` | Maximum hierarchy depth (0 = unlimited) |
+| `show_home` | `yes` | Show a home link as the first step of the back navigation |
+| `home_label` | Site name | Custom label for the home link |
+| `post_type` | `page` | Hierarchical post type for the navigation |
+| `title` | — | Heading above the navigation |
+| `root` | — | Starting page: page ID, `auto` (current main section) or `all` (entire hierarchy) |
+| `exclude` | — | Comma-separated page IDs to hide (including their child pages) |
 | `layout` | `list` | `list`, `horizontal`, `accordion` (Pro) |
 | `style_preset` | `default` | `default`, `compact`, `comfortable`, `cards` (Pro) |
-| `mobile_toggle` | `no` | Hamburger-Icon + Side-Drawer auf Mobilgeräten (`yes` / `no`) |
-| `max_width` | — | Containerbreite begrenzen, z. B. `300px` oder `60%` |
-| `multiple_back_buttons` | `no` | Ein Zurück-Button pro durchlaufener Ebene (`yes` / `no`) |
-| `search_filter` | `no` | Live-Textfilter über den Navigationselementen aktivieren (Pro) |
-| `accordion_lazy` | `no` | Tiefere Accordion-Ebenen per REST lazy laden (Pro) |
-| `menu_id` | `0` | Ein WP-Menü als Navigationsquelle verwenden (Pro) |
-| `ajax_content` | `no` | Seiteninhalt per AJAX beim Klick laden (Pro) |
-| `content_selector` | `main` | CSS-Selektor für den Inhaltscontainer (Pro) |
+| `mobile_toggle` | `no` | Hamburger icon + side drawer on mobile devices (`yes` / `no`) |
+| `max_width` | — | Limit the container width, e.g. `300px` or `60%` |
+| `multiple_back_buttons` | `no` | One back button per level passed (`yes` / `no`) |
+| `search_filter` | `no` | Enable a live text filter above the navigation items (Pro) |
+| `accordion_lazy` | `no` | Lazy-load deeper accordion levels via REST (Pro) |
+| `menu_id` | `0` | Use a WP menu as navigation source (Pro) |
+| `ajax_content` | `no` | Load page content via AJAX on click (Pro) |
+| `content_selector` | `main` | CSS selector for the content container (Pro) |
 
-Beispiel:
+Example:
 ```
 [drillnav depth="3" layout="horizontal" style_preset="compact" mobile_toggle="yes"]
 ```
 
 ### Widget
 
-Unter **Design → Widgets** das Widget **DrillNav – Contextual Navigation** zu einer Sidebar hinzufügen.
+Under **Appearance → Widgets**, add the **DrillNav – Contextual Navigation** widget to a sidebar.
 
 ## Layouts
 
 ### List (Free)
-Das Standard-Layout. Elemente vertikal gestapelt, Drill-Down ersetzt die sichtbare Liste.
+The default layout. Items are stacked vertically; a drill-down replaces the visible list.
 
 ### Horizontal (Free)
-Elemente in einer Zeile angeordnet. Eignet sich gut für Header und Sticky-Bars.
+Items arranged in a row. Works well for headers and sticky bars.
 
 ### Accordion (Pro)
-Der vollständige Seitenbaum wird serverseitig gerendert, mit JS-gestütztem Ein-/Ausklappen. Bei aktiviertem Lazy-Loading (Pro) werden tiefere Ebenen erst beim Ausklappen per REST nachgeladen.
+The full page tree is rendered on the server, with JS-powered expanding and collapsing. With lazy loading enabled (Pro), deeper levels are only loaded via REST when they are expanded.
 
-## Entwickler-Hooks
+## Developer hooks
 
 ```php
-// Filter für die kompletten Navigationsdaten vor dem Rendering
+// Filter the complete navigation data before rendering
 add_filter( 'drillnav_nav_items', function( $data, $args ) {
     return $data;
 }, 10, 2 );
 
-// Filter für den aufgelösten Seitenkontext
+// Filter the resolved page context
 add_filter( 'drillnav_current_context', function( $context ) {
     return $context;
 } );
 
-// Filter für die Children-Liste eines bestimmten Elternelements
+// Filter the list of children of a specific parent
 add_filter( 'drillnav_children_items', function( $items, $parent_id, $args ) {
     return $items;
 }, 10, 3 );
 
-// CSS-Klassen zum <li> eines Navigationselements hinzufügen
+// Add CSS classes to the <li> of a navigation item
 add_filter( 'drillnav_item_classes', function( $classes, $item, $layout ) {
     if ( $item['is_current'] ) {
         $classes[] = 'my-active-item';
@@ -210,13 +212,13 @@ add_filter( 'drillnav_item_classes', function( $classes, $item, $layout ) {
     return $classes;
 }, 10, 3 );
 
-// HTML-Attribute zum <a> eines Navigationselements hinzufügen
+// Add HTML attributes to the <a> of a navigation item
 add_filter( 'drillnav_item_attrs', function( $attrs, $item, $layout ) {
     $attrs['data-post-id'] = $item['id'];
     return $attrs;
 }, 10, 3 );
 
-// Cache-TTL anpassen (Standard: 7 Tage)
+// Change the cache TTL (default: 7 days)
 add_filter( 'drillnav_cache_duration', function( $seconds ) {
     return WEEK_IN_SECONDS * 2;
 } );
@@ -224,9 +226,9 @@ add_filter( 'drillnav_cache_duration', function( $seconds ) {
 
 **REST API:** `GET /wp-json/drillnav/v1/children?post_id=123&post_type=page`
 
-## CSS Custom Properties
+## CSS custom properties
 
-Jeden Wert im Theme-Stylesheet überschreiben:
+Override any value in your theme stylesheet:
 
 ```css
 .drillnav {
@@ -246,30 +248,30 @@ Jeden Wert im Theme-Stylesheet überschreiben:
 }
 ```
 
-Pro-Nutzer können alle neun Eigenschaften global unter **Einstellungen → DrillNav → Appearance & Styling** oder pro Block-Instanz im Inspector-Panel setzen.
+Pro users can set all nine properties globally under **Settings → DrillNav → Appearance & Styling** or per block instance in the inspector panel.
 
-## Mehrsprachigkeit
+## Multilingual sites
 
-DrillNav funktioniert von Haus aus mit **WPML** und **Polylang** (seit v1.1.0):
+DrillNav works out of the box with **WPML** and **Polylang** (since v1.1.0):
 
-- Der Navigationsbaum spiegelt immer die aktive Sprache wider
-- Cache-Keys sind sprachbewusst (jede Sprache wird unabhängig gecacht)
-- Eigene Labels (Home, Nav, Blog) registrieren sich bei der String-Translation-Oberfläche des Mehrsprachigkeits-Plugins
-- Drei Filter-Hooks für eigene Integrationen: `drillnav_language`, `drillnav_translate_post_id`, `drillnav_translate_string`
+- The navigation tree always reflects the active language
+- Cache keys are language-aware (each language is cached separately)
+- Custom labels (Home, Nav, Blog) register with the string translation interface of the multilingual plugin
+- Three filter hooks for custom integrations: `drillnav_language`, `drillnav_translate_post_id`, `drillnav_translate_string`
 
-## RTL-Unterstützung
+## RTL support
 
-Vollständige Rechts-nach-links-Layout-Unterstützung (seit v1.4.0):
+Full right-to-left layout support (since v1.4.0):
 
-- Durchgängig CSS Logical Properties (`padding-inline-start`, `inset-inline-start`)
-- Slide-Animationen werden unter `[dir="rtl"]` gespiegelt
-- Der mobile Side-Drawer öffnet in RTL von rechts
-- Accordion-Einrückung nutzt `padding-inline-start`
+- CSS logical properties throughout (`padding-inline-start`, `inset-inline-start`)
+- Slide animations are mirrored under `[dir="rtl"]`
+- The mobile side drawer opens from the right in RTL
+- Accordion indentation uses `padding-inline-start`
 
-Keine JavaScript-Änderungen nötig — RTL wird vollständig per CSS gehandhabt.
+No JavaScript changes needed — RTL is handled entirely in CSS.
 
-## Lizenz
+## License
 
-**DrillNav** steht unter der [GNU General Public License v2.0 oder später](https://www.gnu.org/licenses/gpl-2.0.html).
+**DrillNav** is licensed under the [GNU General Public License v2.0 or later](https://www.gnu.org/licenses/gpl-2.0.html).
 
-Entwickelt von [Pulacha Labs](https://pulacha-labs.ch/) · [@simurech](https://github.com/simurech)
+Developed by [Pulacha Labs](https://pulacha-labs.ch/en/) · [@simurech](https://github.com/simurech)
