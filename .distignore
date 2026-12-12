@@ -9,7 +9,7 @@ README.md
 wp-org-review-reply.md
 node_modules
 phpcs.xml
-assets/wp-org
+.wordpress-org
 build
 *.zip
 .DS_Store

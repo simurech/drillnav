@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/wp-org/banner-1544x500.png" alt="DrillNav" width="100%">
+  <img src=".wordpress-org/banner-1544x500.png" alt="DrillNav" width="100%">
 </p>
 
 <h1 align="center">DrillNav – Smart Contextual Navigation for Deeply Nested Sites</h1>
@@ -34,9 +34,9 @@ Plugin page with features, screenshots and FAQ: **[pulacha-labs.ch](https://pula
 
 <table>
   <tr>
-    <td width="33%"><img src="assets/wp-org/screenshot-1.png" alt="Contextual sidebar navigation"></td>
-    <td width="33%"><img src="assets/wp-org/screenshot-3.png" alt="Layouts and styles"></td>
-    <td width="33%"><img src="assets/wp-org/screenshot-6.png" alt="Settings with live preview"></td>
+    <td width="33%"><img src=".wordpress-org/screenshot-1.png" alt="Contextual sidebar navigation"></td>
+    <td width="33%"><img src=".wordpress-org/screenshot-3.png" alt="Layouts and styles"></td>
+    <td width="33%"><img src=".wordpress-org/screenshot-6.png" alt="Settings with live preview"></td>
   </tr>
   <tr>
     <td><sub>Contextual navigation on a deeply nested page – only the current level, with a back link</sub></td>
