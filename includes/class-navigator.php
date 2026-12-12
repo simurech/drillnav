@@ -348,7 +348,8 @@ class Navigator {
 		);
 		if ( $excluded ) {
 			// Small, cached ID list; results are cached as well.
-			$query_args['post__not_in'] = $excluded; // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in
+			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in
+			$query_args['post__not_in'] = $excluded;
 		}
 
 		$posts = get_posts( $query_args );
@@ -414,6 +415,7 @@ class Navigator {
 			return array();
 		}
 
+		// phpcs:disable WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- small, cached ID list.
 		$children = get_posts(
 			array(
 				'post_type'        => $post_type,
@@ -423,9 +425,10 @@ class Navigator {
 				'fields'           => 'id=>parent',
 				'no_found_rows'    => true,
 				'suppress_filters' => false,
-				'post__not_in'     => $excluded, // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- small, cached ID list.
+				'post__not_in'     => $excluded,
 			)
 		);
+		// phpcs:enable WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in
 
 		return array_values( array_unique( array_map( 'intval', $children ) ) );
 	}

@@ -83,7 +83,8 @@ class Woocommerce {
 				$context['is_woo_category']  = true;
 			}
 		} elseif ( is_product() ) {
-			$cat_id = (int) ( isset( $_GET['from_cat'] ) ? absint( $_GET['from_cat'] ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification
+			// phpcs:ignore WordPress.Security.NonceVerification
+			$cat_id = (int) ( isset( $_GET['from_cat'] ) ? absint( $_GET['from_cat'] ) : 0 );
 			if ( $cat_id > 0 && term_exists( $cat_id, 'product_cat' ) ) {
 				$context['woo_cat_id']      = $cat_id;
 				$context['is_woo_product']  = true;

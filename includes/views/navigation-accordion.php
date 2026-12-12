@@ -37,15 +37,27 @@ defined( 'ABSPATH' ) || exit;
 					<a
 						href="<?php echo esc_url( $item_url ); ?>"
 						class="drillnav__link"
-						<?php $render_extra_attrs( $extra_attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper. ?>
+						<?php
+							// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper.
+							$render_extra_attrs( $extra_attrs );
+						?>
 						<?php if ( $is_current ) : ?>
 						aria-current="page"
 						<?php endif; ?>
-					><?php $render_icon( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper. ?>
+					><?php
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper.
+						$render_icon( $item );
+					?>
 						<?php echo esc_html( $item_title ); ?>
-						<?php $render_count( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper. ?>
+						<?php
+							// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper.
+							$render_count( $item );
+						?>
 					</a>
-					<?php $render_badge( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper. ?>
+					<?php
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper.
+						$render_badge( $item );
+					?>
 					<?php if ( $has_children ) : ?>
 					<button
 						type="button"
@@ -59,7 +71,10 @@ defined( 'ABSPATH' ) || exit;
 						data-drillnav-item-type="<?php echo esc_attr( (string) ( $item['post_type'] ?? 'page' ) ); ?>"
 						<?php if ( $accordion_lazy ) : ?>data-drillnav-lazy="1"<?php endif; ?>
 					>
-						<span class="drillnav__arrow" aria-hidden="true"><?php echo $expand_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped above. ?></span>
+						<span class="drillnav__arrow" aria-hidden="true"><?php
+							// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped above.
+							echo $expand_icon;
+						?></span>
 					</button>
 					<?php endif; ?>
 				</div>

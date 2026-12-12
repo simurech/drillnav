@@ -4,7 +4,7 @@ Tags:              navigation, contextual navigation, drilldown, page hierarchy,
 Requires at least: 6.3
 Tested up to:      7.2
 Requires PHP:      8.3
-Stable tag:        1.9.0
+Stable tag:        1.9.1
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -251,6 +251,11 @@ Yes. Each DrillNav block, shortcode, or widget instance is fully independent.
 
 == Changelog ==
 
+= 1.9.1 =
+* Fix: Code-quality annotations and translator comments are kept in the generated free version.
+* Changed: Plugin and author links point to the English pages on pulacha-labs.ch.
+* Changed: The readme now states the number of block variations in the free version (four) and in Pro (five).
+
 = 1.9.0 =
 * Changed: The free version no longer contains code for Pro features; Pro features ship only with DrillNav Pro.
 * Changed: Pro options are no longer shown as locked fields in the free version; a short note points to DrillNav Pro instead.
@@ -438,6 +443,9 @@ Yes. Each DrillNav block, shortcode, or widget instance is fully independent.
 * WordPress Coding Standards compliant
 
 == Upgrade Notice ==
+
+= 1.9.1 =
+Maintenance release without functional changes.
 
 = 1.9.0 =
 The free version now contains only free features. Settings, shortcodes and blocks keep working.

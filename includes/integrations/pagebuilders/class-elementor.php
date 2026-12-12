@@ -166,7 +166,8 @@ class ElementorWidget extends \Elementor\Widget_Base {
 		);
 
 		if ( function_exists( 'drillnav' ) ) {
-			echo drillnav()->render_navigation( $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo drillnav()->render_navigation( $args );
 		}
 	}
 }

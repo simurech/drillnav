@@ -173,6 +173,7 @@ class Block {
 			$this->register_content_route__premium_only();
 		}
 
+		// phpcs:disable WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- 'exclude' is a REST argument, not a query arg.
 		register_rest_route(
 			'drillnav/v1',
 			'/children',
@@ -191,7 +192,7 @@ class Block {
 						'default'           => 'page',
 						'sanitize_callback' => 'sanitize_key',
 					),
-					'exclude'   => array( // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- REST argument, not a query arg.
+					'exclude'   => array(
 						'type'              => 'string',
 						'default'           => '',
 						'sanitize_callback' => 'sanitize_text_field',
@@ -199,6 +200,7 @@ class Block {
 				),
 			)
 		);
+		// phpcs:enable WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude
 	}
 
 	/** Registers the AJAX content endpoint (Pro, only with an active licence). */
@@ -249,7 +251,8 @@ class Block {
 			return rest_ensure_response( null );
 		}
 
-		$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		$GLOBALS['post'] = $post;
 		setup_postdata( $post );
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- invoking WordPress core's own filter, not defining a new one.
 		$content = apply_filters( 'the_content', get_the_content( null, false, $post ) );

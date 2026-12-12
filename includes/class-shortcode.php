@@ -88,15 +88,20 @@ class Shortcode {
 		// Note: no REST nonce here on purpose. The drillnav endpoints are
 		// public, and a nonce baked into page-cached HTML expires and would
 		// make WordPress reject the request entirely.
+		// Translatable strings are assigned first so the translator comments stay
+		// directly above them (comments inside array literals get lost in the
+		// generated free version).
+		/* translators: %s: parent page title */
+		$back_to = __( 'Back to %s', 'drillnav-drilldown-navigation' );
+		/* translators: %s: page title */
+		$show_sub_pages = __( 'Show sub-pages of %s', 'drillnav-drilldown-navigation' );
 		wp_localize_script(
 			'drillnav-frontend',
 			'drillnavL10n',
 			array(
 				'back'         => __( 'Back', 'drillnav-drilldown-navigation' ),
-				/* translators: %s: parent page title */
-				'backTo'       => __( 'Back to %s', 'drillnav-drilldown-navigation' ),
-				/* translators: %s: page title */
-				'showSubPages' => __( 'Show sub-pages of %s', 'drillnav-drilldown-navigation' ),
+				'backTo'       => $back_to,
+				'showSubPages' => $show_sub_pages,
 				'restUrl'      => esc_url_raw( rest_url( 'drillnav/v1/' ) ),
 				'expandIcon'   => $expand_icon,
 				'backIcon'     => $back_icon,
@@ -159,6 +164,7 @@ class Shortcode {
 	 * @return string HTML output.
 	 */
 	public function render( $atts ): string {
+		// phpcs:disable WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- 'exclude' is a shortcode attribute, not a query arg.
 		$atts = shortcode_atts(
 			array(
 				'depth'         => '',
@@ -177,11 +183,12 @@ class Shortcode {
 				'ajax_content'          => '',
 				'content_selector'      => '',
 				'root'                  => '',
-				'exclude'               => '', // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- shortcode attribute, not a query arg.
+				'exclude'               => '',
 			),
 			$atts,
 			'drillnav'
 		);
+		// phpcs:enable WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude
 
 		$args = $this->parse_atts( $atts );
 

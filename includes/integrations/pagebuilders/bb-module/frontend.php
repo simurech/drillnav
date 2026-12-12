@@ -22,4 +22,5 @@ $drillnav_args = array(
 	'style_preset' => sanitize_key( $settings->style_preset ?? 'default' ),
 );
 
-echo drillnav()->render_navigation( $drillnav_args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+echo drillnav()->render_navigation( $drillnav_args );

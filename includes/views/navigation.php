@@ -146,7 +146,10 @@ $json_data = wp_json_encode( $json_payload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_H
 	<div class="drillnav-backdrop" data-drillnav-backdrop aria-hidden="true"></div>
 <?php endif; ?>
 <nav
-	<?php echo $nav_wrapper_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above / by get_block_wrapper_attributes(). ?>
+	<?php
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above / by get_block_wrapper_attributes().
+		echo $nav_wrapper_attrs;
+	?>
 	aria-label="<?php echo esc_attr( $nav_label ); ?>"
 	data-drillnav-instance="<?php echo esc_attr( $instance ); ?>"
 	data-drillnav-animation="<?php echo esc_attr( $animation ); ?>"
@@ -158,7 +161,10 @@ $json_data = wp_json_encode( $json_payload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_H
 >
 	<?php // Hidden JSON data payload – read by frontend.js. ?>
 	<script type="application/json" id="<?php echo esc_attr( $instance ); ?>-data">
-		<?php echo $json_data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode output is safe. ?>
+		<?php
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode output is safe.
+			echo $json_data;
+		?>
 	</script>
 
 	<?php
@@ -225,7 +231,10 @@ $json_data = wp_json_encode( $json_payload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_H
 				echo esc_attr( sprintf( __( 'Back to %s', 'drillnav-drilldown-navigation' ), $back_item['title'] ) );
 			?>"
 		>
-			<span class="drillnav__back-arrow" aria-hidden="true"><?php echo $back_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped above. ?></span>
+			<span class="drillnav__back-arrow" aria-hidden="true"><?php
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped above.
+				echo $back_icon;
+			?></span>
 			<span class="drillnav__back-label"><?php echo esc_html( $back_item['title'] ); ?></span>
 		</a>
 	</div>
@@ -262,15 +271,27 @@ $json_data = wp_json_encode( $json_payload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_H
 					<a
 						href="<?php echo esc_url( $item_url ); ?>"
 						class="drillnav__link"
-						<?php $render_extra_attrs( $extra_attrs ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper. ?>
+						<?php
+							// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper.
+							$render_extra_attrs( $extra_attrs );
+						?>
 						<?php if ( $is_current ) : ?>
 						aria-current="page"
 						<?php endif; ?>
-					><?php $render_icon( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper. ?>
+					><?php
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper.
+						$render_icon( $item );
+					?>
 						<?php echo esc_html( $item_title ); ?>
-						<?php $render_count( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper. ?>
+						<?php
+							// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper.
+							$render_count( $item );
+						?>
 					</a>
-					<?php $render_badge( $item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper. ?>
+					<?php
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside helper.
+						$render_badge( $item );
+					?>
 					<?php if ( $has_children ) : ?>
 					<button
 						type="button"
@@ -282,7 +303,10 @@ $json_data = wp_json_encode( $json_payload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_H
 						data-drillnav-item-id="<?php echo esc_attr( (string) $item_id ); ?>"
 						data-drillnav-item-type="<?php echo esc_attr( (string) ( $item['post_type'] ?? 'page' ) ); ?>"
 					>
-						<span class="drillnav__arrow" aria-hidden="true"><?php echo $expand_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped above. ?></span>
+						<span class="drillnav__arrow" aria-hidden="true"><?php
+							// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped above.
+							echo $expand_icon;
+						?></span>
 					</button>
 					<?php endif; ?>
 				</div>

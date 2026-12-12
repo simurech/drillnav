@@ -361,7 +361,10 @@ $pv_style_attr = $pv_style_parts ? ' style="' . implode( ';', $pv_style_parts ) 
 						id="drillnav-settings-preview"
 						aria-hidden="true"
 						aria-label="preview"
-						<?php echo $pv_style_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+						<?php
+							// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+							echo $pv_style_attr;
+						?>
 					>
 						<?php $pv_nav_title = (string) ( $preview_opts['nav_title'] ?? '' ); ?>
 						<h2 class="drillnav__title" id="drillnav-preview-title"<?php echo '' === $pv_nav_title ? ' hidden' : ''; ?>><?php echo esc_html( $pv_nav_title ); ?></h2>

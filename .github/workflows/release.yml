@@ -71,6 +71,16 @@ jobs:
             echo "$LEFTOVERS"
             exit 1
           fi
+          # Freemius formatiert die Free-Version neu. Kommentare am Zeilenende rutschen dabei
+          # auf die nächste Zeile oder fallen weg – phpcs:-Anweisungen gehören auf eine eigene
+          # Zeile über dem Statement (bzw. phpcs:disable/enable um mehrzeilige Arrays).
+          TRAILING=$(grep -rnE --include='*.php' '[^[:space:]].*//[[:space:]]*phpcs:' . \
+            | grep -vE '^(\./)?vendor/' || true)
+          if [ -n "$TRAILING" ]; then
+            echo "::error::phpcs:-Kommentar am Zeilenende (geht im Freemius-Build verloren)"
+            echo "$TRAILING"
+            exit 1
+          fi
           # Freemius setzt is_premium auf false und entfernt den Gatekeeper.
           sed -i "s/'is_premium'          => true/'is_premium'          => false/" "$SLUG.php"
           sed -i "/wp_org_gatekeeper/d" "$SLUG.php"

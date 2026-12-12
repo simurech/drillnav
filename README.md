@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/simurech/drillnav/releases"><img src="https://img.shields.io/badge/stable-1.9.0-blue.svg" alt="Stable Tag"></a>
+  <a href="https://github.com/simurech/drillnav/releases"><img src="https://img.shields.io/badge/stable-1.9.1-blue.svg" alt="Stable Tag"></a>
   <a href="https://wordpress.org/"><img src="https://img.shields.io/badge/WordPress-6.3%2B-21759b.svg" alt="WordPress 6.3+"></a>
   <a href="https://php.net/"><img src="https://img.shields.io/badge/PHP-8.3%2B-8892be.svg" alt="PHP 8.3+"></a>
   <a href="https://www.gnu.org/licenses/gpl-2.0.html"><img src="https://img.shields.io/badge/License-GPL--2.0--or--later-green.svg" alt="License GPL-2.0-or-later"></a>
